@@ -111,14 +111,14 @@ export function animate({ gsap, q, random, alive, svg, container }) {
     do order = shuffle(); while (order.join() === state.order.join());
     return { order, sel: pickOne([0, 1, 2].filter(p => order[p] !== want)) };
   };
-  // Cards rise into the answer row over the pond, in state.order.
+  // Cards rise into the answer row over the pond, in state.order, left to right (never by letter).
   const toRow = (except = -1, delay = .3) => tiles.forEach((t, k) => {
     if (k === except) return;
-    const { x, y } = ROW[state.order.indexOf(k)];
+    const p = state.order.indexOf(k), { x, y } = ROW[p];
     gsap.killTweensOf(t);
     Object.assign(t, { x, y: y + 30, s: 1, rot: 0, o: 0, hang: 0, lift: 0 });
     gsap.set(pins[k], { opacity: 0 });
-    keep(gsap.to(t, { y, o: 1, duration: .5, delay: delay + k * .08, ease: 'power2.out' }));
+    keep(gsap.to(t, { y, o: 1, duration: .5, delay: delay + p * .08, ease: 'power2.out' }));
   });
 
   // ---- The lesson -----------------------------------------------------------------------------------
@@ -154,11 +154,13 @@ export function animate({ gsap, q, random, alive, svg, container }) {
 
   const ask = k => {
     Object.assign(state, deal(k));
-    const t = tiles[k], { x, y } = ROW[state.order.indexOf(k)];
-    gsap.to(romans[k], { opacity: 0, duration: .3 });
-    keep(gsap.to(t, { x, y, s: 1, duration: .7, ease: 'power2.inOut' }));
-    toRow(k);
-    later(.8, () => { state.mode = 'ask'; say(HINTS.ask(k)); });
+    // The big card fades away where it is, so its path can't give the answer away; then all three cards
+    // rise into the row together.
+    keep(gsap.to(tiles[k], { s: 1.3, o: 0, duration: .4, ease: 'power1.in' }));
+    later(.45, () => {
+      toRow(-1, .05);
+      later(.7, () => { state.mode = 'ask'; say(HINTS.ask(k)); });
+    });
   };
 
   const move = d => {
