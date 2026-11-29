@@ -23,6 +23,7 @@ Once a review is due, every new journey ends with a reminder to run it, until a 
 At the end of each new journey, add one line: which kit pieces it used, what it had to draw itself that felt shareable, and any friction. Write "nothing to note" if so.
 
 - 23 `zelda-tijdlijn`: kit built from this journey; nothing to note yet.
+- 24 `sanskriet`: used `C`, `cloud`, `sparkle`, `heart`, `burst` and `setupGame`/`burstAt`; no figures (none fit). Drew its own letter cards, lotus, lily pads, temple, seated figures and street. Shareable maybe: the lily pad and lotus. Friction: `npm run play` presses only one key, so an arrow-key game can't be auto-played (a one-off script did it); and setting a GSAP `transformOrigin` only in a tween's `to` side shifts the element (smoothOrigin), so set origins once up front.
 
 ## Past reviews
 
