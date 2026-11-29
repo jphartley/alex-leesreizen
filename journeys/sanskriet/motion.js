@@ -115,9 +115,10 @@ export function animate({ gsap, q, random, alive, svg, container }) {
   const toRow = (except = -1, delay = .3) => tiles.forEach((t, k) => {
     if (k === except) return;
     const p = state.order.indexOf(k), { x, y } = ROW[p];
-    gsap.killTweensOf(t);
+    gsap.killTweensOf([t, romans[k]]);
     Object.assign(t, { x, y: y + 30, s: 1, rot: 0, o: 0, hang: 0, lift: 0 });
     gsap.set(pins[k], { opacity: 0 });
+    gsap.set(romans[k], { opacity: 0 });  // answer cards never show their sound until picked
     keep(gsap.to(t, { y, o: 1, duration: .5, delay: delay + p * .08, ease: 'power2.out' }));
   });
 
