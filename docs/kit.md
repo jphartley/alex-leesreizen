@@ -24,6 +24,7 @@ At the end of each new journey, add one line: which kit pieces it used, what it 
 
 - 23 `zelda-tijdlijn`: kit built from this journey; nothing to note yet.
 - 24 `sanskriet`: used `C`, `cloud`, `sparkle`, `heart`, `burst` and `setupGame`/`burstAt`; no figures (none fit). Drew its own letter cards, lotus, lily pads, temple, seated figures and street. Shareable maybe: the lily pad and lotus. Friction: `npm run play` presses only one key, so an arrow-key game can't be auto-played (a one-off script did it); and setting a GSAP `transformOrigin` only in a tween's `to` side shifts the element (smoothOrigin), so set origins once up front.
+- 25 `grondwet`: used `C`, `backdrop`, `label`, `sparkle`, `heart`, `cloud`, `treeline` and `tuft`; no figures or game pieces (none fit). Drew its own Binnenhof and Hofvijver, crown, throne, palace, balance scale, scroll and plain people (waist-up `bust` and standing `figure`). Shareable maybe: the simple non-adventure people and the crown. Friction: nothing to note.
 
 ## Past reviews
 
