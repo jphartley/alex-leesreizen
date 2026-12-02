@@ -1,0 +1,13 @@
+# Met de Magic Bus van de Dam naar India
+
+In de jaren zestig en zeventig van de vorige eeuw gebeurde er iets wat vandaag de dag bijna onvoorstelbaar lijkt. Vanaf de Dam en het Damrak in Amsterdam vertrok regelmatig een echte lijndienstbus met als eindbestemming: India. Deze beroemde onderneming heette de Magic Bus en volgde de zogenoemde Hippie Trail. Tienduizenden jonge westerlingen stapten met een rugzak in om de lange tocht over land naar het verre oosten te maken.
+
+Maar waarom kozen zoveel jongeren voor deze uitputtende busreis? De meeste reizigers waren hippies die wilden ontsnappen aan de strenge, materialistische westerse samenleving, waarin alles draaide om hard werken en geld verdienen. Zij zochten naar vrijheid, avontuur en spiritualiteit. India en Nepal hadden een enorme aantrekkingskracht door oosterse religies, meditatie, yoga en wijze goeroes. Bovendien was het leven er spotgoedkoop: met slechts een paar gulden per dag kon je er maandenlang rondkomen.
+
+De busrit zelf was een avontuur van ongeveer tienduizend kilometer en duurde gemiddeld drie tot zes weken, afhankelijk van autopech, slechte wegen en lange wachttijden bij de grenzen. Vanuit Nederland reed de bus door Duitsland, Oostenrijk en het toenmalige Joegoslavië richting Griekenland of Bulgarije. Bij Istanbul stak men de grens naar Azië over. Daarna ging de route dwars door Turkije, Iran, Afghanistan en Pakistan, om uiteindelijk aan te komen in de Indiase hoofdstad Delhi. Veel reizigers trokken daarna nog verder naar de stranden van Goa of naar Kathmandu in Nepal.
+
+Vliegen was in die tijd voor gewone jongeren nog peperduur, waardoor de bus een ideaal alternatief was. Een enkeltje van Amsterdam naar Delhi met de Magic Bus kostte in de jaren zeventig ongeveer 300 tot 400 gulden. Als je rekening houdt met de inflatie, is dat omgerekend naar het geld van nu ongeveer 600 tot 750 euro. Voor dat bedrag kreeg je geen luxe: je zat wekenlang op krappe stoelen zonder airconditioning, en onderweg sliep je in goedkope hotelletjes of gewoon buiten onder de sterrenhemel.
+
+Wie na maanden reizen weer naar huis wilde, had verschillende opties. Sommige hippies kochten simpelweg een kaartje voor de Magic Bus terug naar Amsterdam. Anderen kozen ervoor om terug te liften, of kochten — als ze nog geld over hadden of onderweg wat hadden bijverdiend — een goedkoop vliegticket terug naar Schiphol.
+
+In 1979 kwam er plotseling een definitief einde aan deze bijzondere buslijn. Door de Islamitische Revolutie in Iran en de Russische inval in Afghanistan werd de route over land veel te gevaarlijk. Daarmee verdween een uniek hoofdstuk uit de reisgeschiedenis voorgoed.

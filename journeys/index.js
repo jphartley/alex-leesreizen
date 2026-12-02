@@ -25,7 +25,8 @@ import zeldaMythen from './zelda-mythen/journey.js';
 import zeldaTijdlijn from './zelda-tijdlijn/journey.js';
 import sanskriet from './sanskriet/journey.js';
 import grondwet from './grondwet/journey.js';
+import magicBus from './magic-bus/journey.js';
 
-export const journeys = [taiwan, smakenVerleden, hongkong, tempels, pizza, a350, website, kowloon, kowloonOpus, shooters, manga, ketiKoti, mangawereld, halloween, godenwereld, pokemonKnuffels, pokemonMythes, ocarina, antonDeKom, alettaJacobs, zelda3d, nozems, zeldaMythen, zeldaTijdlijn, sanskriet, grondwet];
+export const journeys = [taiwan, smakenVerleden, hongkong, tempels, pizza, a350, website, kowloon, kowloonOpus, shooters, manga, ketiKoti, mangawereld, halloween, godenwereld, pokemonKnuffels, pokemonMythes, ocarina, antonDeKom, alettaJacobs, zelda3d, nozems, zeldaMythen, zeldaTijdlijn, sanskriet, grondwet, magicBus];
 // Only active journeys appear on the landing page and in the header switcher.
 export const visibleJourneys = journeys.filter(j => !j.archived);
