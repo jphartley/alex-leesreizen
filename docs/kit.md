@@ -22,7 +22,7 @@ Once a review is due, every new journey ends with a reminder to run it, until a 
 
 At the end of each new journey, add one line: which kit pieces it used, what it had to draw itself that felt shareable, and any friction. Write "nothing to note" if so.
 
-(No entries since the last review.)
+- 27 `rishikesh`: used `C`, `SKINS`, `frame`, `cloud`, `sparkle`, `heart`, `tuft`, `flower`, `hintBar` and `setupGame`; no figures (none fit). Drew its own Beatles (seated, with their instruments), monkey, peacock with a fan, marigold garland, temple tower, suspension bridge, river, seated and yoga people. Shareable maybe: the monkey, the peacock and the garland. Friction: nothing to note; `frame` and `SKINS` fitted as they were.
 
 ## Past reviews
 
