@@ -2,13 +2,19 @@
 // journeys need, and a cast of original figures for the Zelda journeys (and any other adventure). Every
 // helper returns an SVG string. Nothing here uses an id, so the slug-prefix rule doesn't apply; nor
 // does it touch browser globals, so npm run check can import it in Node.
-// Import what you need: import { C, backdrop, sparkle, adventurer } from '../../art-kit.js';
+// Import what you need: import { C, frame, backdrop, sparkle, adventurer } from '../../art-kit.js';
 // Older journeys keep their own copies; don't move them over unless asked.
 
 // The house palette: warm paper, muted greens, soft creams and earth tones.
 export const C = { ink: '#3b342e', cream: '#f7f1df', paper: '#fbf6e6', green: '#284f3d', sage: '#517c67', olive: '#9cac66', moss: '#6f9463', wood: '#b8916b', woodDark: '#8c6a4c', rust: '#b76e55', yellow: '#e8c65a', gold: '#c9a24a', skin: '#e3b9a0', hair: '#6b4a32', tunic: '#5f7f9b', tunicDark: '#4d6a84', stone: '#a9ab9a', stoneDark: '#8e9182', stoneLight: '#c9cbb9', glow: '#fff8df', rose: '#c98f9d', pink: '#e3b0b8', blond: '#d9b46a', purple: '#6a5872', purpleDark: '#4f4157' };
+// Skin tones for people, light to dark-ish; the darkest is last so older indexes keep their colours.
+export const SKINS = ['#e3b9a0', '#c99572', '#f0cdb4', '#a8775a', '#d7a988', '#8f6247'];
 
 // ---- Scenery ---------------------------------------------------------------------------------------
+
+// A chapter illustration (720×650): the <svg> with its Dutch aria-label, optional <defs> content, and the
+// scene. It fills its box (slice), like the hero.
+export const frame = (label, inner, defs = '') => `<svg viewBox="0 0 720 650" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">${defs ? `<defs>${defs}</defs>` : ''}${inner}</svg>`;
 
 // The chapter frame (720×650): paper background, a soft disc and a dotted ring.
 export const backdrop = (bg, inner) => `<rect width="720" height="650" fill="${bg}"/><circle cx="360" cy="315" r="223" fill="${inner}"/><g fill="none" stroke="#bcb18d" opacity=".55"><circle cx="360" cy="315" r="247" stroke-dasharray="3 9"/></g>`;

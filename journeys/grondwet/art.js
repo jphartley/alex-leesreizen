@@ -1,10 +1,9 @@
 // De Grondwet artwork: original SVG illustrations, all local, with no image services.
 // Every id is prefixed with the journey slug so several journeys can share a page.
-import { C, backdrop, label, sparkle, cloud, treeline, tuft, heart } from '../../art-kit.js';
+import { C, SKINS, backdrop, label, sparkle, cloud, treeline, tuft, heart } from '../../art-kit.js';
 
 const slug = 'grondwet';
 const BRICK = '#b98067', BRICK_DARK = '#9c6a55', SLATE = '#5d6b62', WINDOW = '#f1e2b6';
-const SKINS = ['#e3b9a0', '#c99572', '#8f6247', '#f0cdb4', '#a8775a', '#d7a988'];
 
 // A muted Dutch tricolour, w wide, hanging from (x, y). The hero animates its .flag group.
 const flag = (x, y, w, cls = 'flag') => `<g transform="translate(${x} ${y})"><g class="${cls}"><path d="M0 0H${w}V${w / 5.4}H0Z" fill="${C.rust}"/><path d="M0 ${w / 5.4}H${w}V${w / 2.7}H0Z" fill="#f5ecd4"/><path d="M0 ${w / 2.7}H${w}V${w / 1.8}H0Z" fill="${C.tunic}"/></g></g>`;
@@ -89,8 +88,8 @@ function enlightenment() {
 }
 
 function kingdom() {
-  const friends = [[170, C.gold, SKINS[0], C.hair], [230, '#a8843a', SKINS[3], '#d9d0bf'], [290, C.gold, SKINS[5], '#3b342e']];
-  const commons = [[430, C.sage, SKINS[1], C.hair], [490, '#6f9463', SKINS[2], '#3b342e'], [550, C.sage, SKINS[4], '#8a6a4a']];
+  const friends = [[170, C.gold, SKINS[0], C.hair], [230, '#a8843a', SKINS[2], '#d9d0bf'], [290, C.gold, SKINS[4], '#3b342e']];
+  const commons = [[430, C.sage, SKINS[1], C.hair], [490, '#6f9463', SKINS[5], '#3b342e'], [550, C.sage, SKINS[3], '#8a6a4a']];
   return `<svg viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Een gouden troon met een kroon op een rood kussen. Voor de troon zitten links de Eerste Kamer, in goudkleurige jassen net als de koning, en rechts de Tweede Kamer. Een wetsvoorstel van de Tweede Kamer krijgt een stempel NEE">
   ${backdrop('#e8dccb', '#f4eadb')}
   <path d="M240 290H480L500 316H220Z" fill="#c9b08a"/><path d="M220 316H500V330H220Z" fill="#b39d73"/>
@@ -136,7 +135,7 @@ function balance() {
   const px = 360, py = 190, half = 190, a = 12 * Math.PI / 180;
   const L = [px - half * Math.cos(a), py - half * Math.sin(a)], R = [px + half * Math.cos(a), py + half * Math.sin(a)];
   const pan = ([x, y], drop, inner) => `<path d="M${x} ${y}L${x - 70} ${y + drop}M${x} ${y}L${x + 70} ${y + drop}" stroke="#8c7a5c" stroke-width="2.5"/><path d="M${x - 82} ${y + drop}H${x + 82}Q${x + 70} ${y + drop + 26} ${x} ${y + drop + 28}Q${x - 70} ${y + drop + 26} ${x - 82} ${y + drop}Z" fill="${C.gold}"/><g transform="translate(${x} ${y + drop})">${inner}</g>`;
-  const parliament = `<path d="M-60 0V-46H60V0Z" fill="#c99a7c"/><path d="M-66 -46L0 -80L66 -46Z" fill="${SLATE}"/>${windows(-50, -36, 5, 22, 10, 20)}${bust(-40, 0, .55, C.sage, SKINS[1], C.hair)}${bust(0, 0, .55, '#6f9463', SKINS[3], '#3b342e')}${bust(40, 0, .55, C.sage, SKINS[2], '#3b342e')}`;
+  const parliament = `<path d="M-60 0V-46H60V0Z" fill="#c99a7c"/><path d="M-66 -46L0 -80L66 -46Z" fill="${SLATE}"/>${windows(-50, -36, 5, 22, 10, 20)}${bust(-40, 0, .55, C.sage, SKINS[1], C.hair)}${bust(0, 0, .55, '#6f9463', SKINS[2], '#3b342e')}${bust(40, 0, .55, C.sage, SKINS[5], '#3b342e')}`;
   return `<svg viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Een grote weegschaal. In de hoge schaal ligt een kleine kroon, in de lage, zware schaal staat het gebouw van de Tweede Kamer met drie ministers. Onderaan staat 1848 en ligt een rol met de nieuwe grondwet">
   ${backdrop('#e3e4cd', '#eff0de')}
   <ellipse cx="360" cy="512" rx="150" ry="14" fill="#775e48" opacity=".13"/>
@@ -154,12 +153,12 @@ function balance() {
 
 function equality() {
   const people = [
-    [140, .95, { coat: C.rust, skin: SKINS[2], hair: '#3b342e', dress: true, long: true }],
+    [140, .95, { coat: C.rust, skin: SKINS[5], hair: '#3b342e', dress: true, long: true }],
     [225, 1.05, { coat: C.tunic, skin: SKINS[0], hair: '#d9d0bf', cane: true }],
-    [305, .78, { coat: C.olive, skin: SKINS[4], hair: C.hair }],
-    [380, 1, { coat: '#c98f9d', skin: SKINS[3], hair: C.blond, dress: true, long: true }],
+    [305, .78, { coat: C.olive, skin: SKINS[3], hair: C.hair }],
+    [380, 1, { coat: '#c98f9d', skin: SKINS[2], hair: C.blond, dress: true, long: true }],
     [460, 1.08, { coat: C.sage, skin: SKINS[1], hair: '#3b342e' }],
-    [545, .9, { coat: C.gold, skin: SKINS[5], hair: '#6b4a32', dress: true }],
+    [545, .9, { coat: C.gold, skin: SKINS[4], hair: '#6b4a32', dress: true }],
   ];
   const years = [[150, '1848'], [290, '1917'], [430, '1919'], [570, '1983']];
   return `<svg viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Een open boek met Artikel 1 en een isgelijkteken zweeft boven zes heel verschillende mensen die naast elkaar op dezelfde lijn staan. Onderaan een tijdlijn met de jaartallen 1848, 1917, 1919 en 1983">

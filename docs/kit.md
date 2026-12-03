@@ -16,17 +16,15 @@ The kit is reviewed after every third new journey, with `/kit-review` (`.agents/
 
 Once a review is due, every new journey ends with a reminder to run it, until a review has been done. Skipping is fine: the reminder simply comes back after the next journey.
 
-**Last review:** journey 23 (kit created from journeys 20–23). **Next review due:** journey 26.
+**Last review:** journey 26. **Next review due:** journey 29.
 
 ## Log
 
 At the end of each new journey, add one line: which kit pieces it used, what it had to draw itself that felt shareable, and any friction. Write "nothing to note" if so.
 
-- 23 `zelda-tijdlijn`: kit built from this journey; nothing to note yet.
-- 24 `sanskriet`: used `C`, `cloud`, `sparkle`, `heart`, `burst` and `setupGame`/`burstAt`; no figures (none fit). Drew its own letter cards, lotus, lily pads, temple, seated figures and street. Shareable maybe: the lily pad and lotus. Friction: `npm run play` presses only one key, so an arrow-key game can't be auto-played (a one-off script did it); and setting a GSAP `transformOrigin` only in a tween's `to` side shifts the element (smoothOrigin), so set origins once up front.
-- 25 `grondwet`: used `C`, `backdrop`, `label`, `sparkle`, `heart`, `cloud`, `treeline` and `tuft`; no figures or game pieces (none fit). Drew its own Binnenhof and Hofvijver, crown, throne, palace, balance scale, scroll and plain people (waist-up `bust` and standing `figure`). Shareable maybe: the simple non-adventure people and the crown. Friction: nothing to note.
-- 26 `magic-bus`: used `C`, `cloud`, `sparkle`, `heart`, `tuft`, `flower`, `hintBar` and `setupGame`; no figures (none fit). Drew its own map of the route (rough lon/lat outlines with a projection, zones found by point-in-polygon), the Magic Bus, hippie travellers (standing and cross-legged), a border post and scrolling road scenery per region. Shareable maybe: the bus and the simple travellers. Friction: SVG class names can collide with page CSS (`.stamp` and `.route` are styled in `styles.css`, and a CSS transform beats the transform attribute), so check hero classes against `styles.css`; and as noted for 24, set GSAP transform origins once up front.
+(No entries since the last review.)
 
 ## Past reviews
 
 - After 23: created `art-kit.js`, `game.js` and `npm run play` from the code journeys 20–23 had in common.
+- After 26 (journeys 24–26): no kit piece was worked around, and no kit figure was used where the story didn't call for it. Added `frame` and `SKINS` to `art-kit.js` (from 8 journeys' chapter wrappers and the constitution and Magic Bus skin tones), a warning in `npm run check` for SVG classes that `styles.css` also styles, and a note on setting GSAP transform origins up front in the journey-game skill. Left alone: a shared plain person, palms and the Dutch flag (they differ on purpose per story, or appear only twice).

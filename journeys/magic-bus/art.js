@@ -5,7 +5,7 @@
 // drives (bottom). The map is drawn from rough longitude/latitude outlines with one simple projection;
 // borders are those of the 1970s (Yugoslavia is still one country). The map, the route and the zones
 // along it are exported for the topography game in motion.js.
-import { C, cloud, sparkle, heart, tuft, flower } from '../../art-kit.js';
+import { C, SKINS, frame, cloud, sparkle, heart, tuft, flower } from '../../art-kit.js';
 import { hintBar } from '../../game.js';
 
 const slug = 'magic-bus';
@@ -108,7 +108,6 @@ export const BOSPORUS_X = X(29.05);
 // ---- The bus ---------------------------------------------------------------------------------------
 
 const BUS = { body: '#f2e3bf', band: '#d79f55', stripe: '#6f9a86', glass: '#cfe0d8', tyre: '#3b342e', hub: '#cbbfa5' };
-const SKINS = ['#e3b9a0', '#c99572', '#f0cdb4', '#a8775a', '#d7a988'];
 const HAIRS = ['#6b4a32', '#d9b46a', '#3b342e', '#a2643c', '#8c6a4c'];
 const decal = (x, y, r, petal, mid = C.yellow) => `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map(a => `<circle cx="${f(Math.cos(a * Math.PI / 180) * r)}" cy="${f(Math.sin(a * Math.PI / 180) * r)}" r="${r * .62}" fill="${petal}"/>`).join('')}<circle r="${r * .55}" fill="${mid}"/></g>`;
 const peace = (x, y, r, col) => `<g transform="translate(${x} ${y})" fill="none" stroke="${col}" stroke-width="2.2"><circle r="${r}"/><path d="M0 ${-r}V${r}M0 0L${f(-r * .7)} ${f(r * .7)}M0 0L${f(r * .7)} ${f(r * .7)}"/></g>`;
@@ -275,8 +274,6 @@ function hero(id) {
 }
 
 // ---- Chapter scenes (720 × 650) --------------------------------------------------------------------
-
-const frame = (label, inner, defs = '') => `<svg viewBox="0 0 720 650" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">${defs ? `<defs>${defs}</defs>` : ''}${inner}</svg>`;
 
 // Chapter 2: why so far? Mountains, prayer flags, a stupa and two travellers resting with tea.
 function freedom() {

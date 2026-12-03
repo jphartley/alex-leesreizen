@@ -21,6 +21,16 @@ visibleJourneys.forEach((j, i) => {
   if (!j.home?.label.startsWith(`LEESREIS ${number} · `)) fail(j.slug, 'home label must match the visible journey number');
 });
 
+// SVG class names that styles.css also styles: a CSS rule (a transform, an opacity) beats the SVG's own
+// attributes, so a hero <g class="stamp"> would pick up the page's stamp badge. Known overlaps: Taiwan's
+// animations live in styles.css (pizza, tempels and the archived Kowloon share its smoke and steam), and
+// the Zelda games' .hero group ignores the page's .hero grid. The m-* motion classes and the game hint
+// bar are shared on purpose.
+const css = (await readFile(new URL('../styles.css', import.meta.url), 'utf8')).replace(/\{[^}]*\}/g, '{}');
+const cssClasses = new Set([...css.matchAll(/\.(-?[A-Za-z_][\w-]*)/g)].map(m => m[1]));
+const SHARED_CLASSES = new Set(['game-hint', 'hint-text']);
+const KNOWN_CLASSES = { taiwan: ['smoke', 'floating-leaf', 'second', 'boba-cup', 'steam', 'steam-1', 'steam-2'], kowloon: ['steam'], pizza: ['smoke', 'steam'], tempels: ['smoke'], 'zelda-3d': ['hero'], 'zelda-mythen': ['hero'], 'zelda-tijdlijn': ['hero'] };
+
 const slugs = new Set();
 for (const j of journeys) {
   const at = j?.slug || '(missing slug)';
@@ -104,6 +114,9 @@ for (const j of journeys) {
     for (const [, id] of svg.matchAll(/\bid="([^"]+)"/g)) if (!id.startsWith(`${j.slug}-`)) fail(at, `${name} art id "${id}" must start with "${j.slug}-"`);
     if (/(href|src)="(?!#)/.test(svg) || /url\((?!#)/.test(svg)) fail(at, `${name} art must not load external resources`);
   }
+  const clashes = new Set(Object.values(art).flatMap(svg => [...svg.matchAll(/\bclass="([^"]*)"/g)].flatMap(m => m[1].split(/\s+/)))
+    .filter(c => cssClasses.has(c) && !c.startsWith('m-') && !SHARED_CLASSES.has(c) && !KNOWN_CLASSES[j.slug]?.includes(c)));
+  if (clashes.size) warn(at, `art uses class ${[...clashes].map(c => `"${c}"`).join(', ')}, which styles.css also styles (a CSS transform or opacity overrides the SVG's own); rename it`);
 }
 
 // Migration from the single-journey v1 data.

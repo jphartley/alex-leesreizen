@@ -55,11 +55,12 @@ Original inline SVG, drawn in code like Taiwan's. Export:
 - `completion()`: a closing illustration (720×650).
 - `card()`: the landing-page card; usually `hero` with another id. It is never animated.
 
-**Shared kit, fit first:** design each illustration from the text first. Only then use pieces from `../../art-kit.js` where they are exactly what you would have drawn anyway: `C` (the house palette), scenery (`backdrop`, `label`, `sparkle`, `heart`, `tuft`, `flower`, `cloud`, `treeline`) and figures (`adventurer`, `princess`, `fairy`, `desertKing`, `boar`, swords). Never shape a scene around what the kit offers, and draw new things freely; most of a journey's art should be its own. The rules are in `docs/kit.md`.
+**Shared kit, fit first:** design each illustration from the text first. Only then use pieces from `../../art-kit.js` where they are exactly what you would have drawn anyway: `C` (the house palette), `SKINS` (skin tones), `frame` (the 720×650 chapter `<svg>` wrapper), scenery (`backdrop`, `label`, `sparkle`, `heart`, `tuft`, `flower`, `cloud`, `treeline`) and figures (`adventurer`, `princess`, `fairy`, `desertKing`, `boar`, swords). Never shape a scene around what the kit offers, and draw new things freely; most of a journey's art should be its own. The rules are in `docs/kit.md`.
 
 Rules for every SVG:
 
 - Every `id` starts with `<slug>-` (e.g. `` `${slug}-${id}-sky` ``), because several journeys can share a page.
+- Don't give SVG elements class names that `styles.css` already styles (such as `stamp`, `route` or `hero`): a CSS transform or opacity overrides the SVG's own. `npm run check` warns about these.
 - `role="img"` and a Dutch `aria-label` describing the picture.
 - The house palette: warm paper (`#f7f5ed`, `#eadcc7`), muted greens (`#284f3d`, `#517c67`, `#9cac66`), soft creams and earth tones. Flat shapes, no outlines, calm and gentle.
 - No external images, fonts or links; no text except short labels in `font-family="sans-serif"`.

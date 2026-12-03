@@ -68,6 +68,7 @@ export function animate({ gsap, q, random, alive, svg, container }) {
 
 - **Helpers from `game.js`:** `walkTo(gsap, actor, x, { face })` walks an actor object with a little bounce; `burstAt(gsap, burstEl, x, y, size)` flashes a `burst()`.
 - **Actors as plain objects.** Keep each actor's state in a plain object (`{ x, y, face, hop }`), tween those with GSAP, and draw them in one `gsap.ticker` callback by setting attributes. Skip the tick when quiet mode (`body.calm`) is on.
+- **Transform origins up front.** Set a GSAP `transformOrigin` once with `gsap.set()` before animating, never only inside a tween: on SVG a new origin in a tween leaves the element shifted afterwards (smoothOrigin). And don't let GSAP and your ticker both write the same element's `transform`: animate an inner `<g>` instead.
 - **A small state machine.** A `state.mode` string (`idle`, `demo`, `pause`, `play`, `win`, …), with `state.run` holding the pending timeline or `delayedCall` so `idle()` can kill it. Check `alive()` at the start of every callback.
 - **Focus and blur.** On focus, stop the demo and start round one. On blur mid-round, go back to `idle()` (heal the scene, restart the demo). A reward sequence may finish first and then go idle.
 - **`say(text, then)`** shows a hint and returns to `then` after 1.8 s while the game is in focus and `when()` holds. Use it for "Raak!", then the instructions again.
