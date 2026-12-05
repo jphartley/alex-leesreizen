@@ -19,6 +19,8 @@ Jeremy supplies a story idea (sometimes detailed, sometimes a single line), a UR
 
 If there is neither an idea, a topic nor a URL, ask for one and nothing else.
 
+**Always write a fresh draft.** An existing file in `drafts/` is not an input: don't read it, reuse it or verify it instead of writing. Only if Jeremy says to continue with or revise an existing draft, work on that file. If the suggested slug is already taken, use another (for example with `-2`) rather than overwriting.
+
 ## 2. Plan the shape
 
 Decide the number of paragraphs (about one per 90 words: 450 words is 5, never fewer than 3 or more than 6, none over about 150 words) and give each one a clear idea and a word budget that adds up to the target. Each paragraph becomes a chapter with its own illustration and quiz questions. Keep the plan to a few lines in your head or notes; don't show it.
