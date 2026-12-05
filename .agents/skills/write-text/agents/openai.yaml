@@ -1,0 +1,4 @@
+interface:
+  display_name: "write-text"
+  short_description: "Write the Dutch text and questions for a new reading journey"
+  default_prompt: "Use $write-text to research an idea or URL and draft the Dutch text, open questions and multiple-choice questions for a new journey."

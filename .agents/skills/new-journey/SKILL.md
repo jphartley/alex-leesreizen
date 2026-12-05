@@ -1,11 +1,16 @@
 ---
 name: new-journey
-description: Add a new reading journey to Alex's app from a Dutch text and two open questions Jeremy supplies. Use when Jeremy sends /new-journey, pastes a new text, or asks for a new journey, leesreis or story. Writes the journey data, quiz questions, SVG illustrations and hero animation, registers the journey, and checks it in a browser.
+description: Add a new reading journey to Alex's app from an approved /write-text draft, or from a Dutch text and open questions Jeremy supplies. Use when Jeremy sends /new-journey, pastes a new text, says "go" on a draft, or asks for a new journey, leesreis or story. Writes the journey data, quiz questions, SVG illustrations and hero animation, registers the journey, and checks it in a browser.
 ---
 
 # Add a reading journey
 
-Jeremy supplies a Dutch text (a title and 3–6 paragraphs) and two open questions. You write everything else, including the seven multiple-choice questions.
+The input is one of two things:
+
+- **A draft from `/write-text`:** `drafts/<slug>.md` holds the text, the open questions with model answers, and the seven multiple-choice questions with key and explanations (see `.agents/skills/write-text/SKILL.md` for the layout). Jeremy has reviewed it. Read the file fresh from disk, because he may have edited it.
+- **A text Jeremy supplies himself** (a title and 3–6 paragraphs) with two or three open questions, from another source. There are no multiple-choice questions, so you write them (step 3).
+
+You write everything else.
 
 **Project instructions.** Work from the repository root. Follow `AGENTS.md`; read it first if your tool has not already loaded it. This workflow uses standard file editing and shell commands and works with Claude Code, Cursor and OpenAI Codex.
 
@@ -16,13 +21,14 @@ UI copy is Dutch; code, comments and commit messages are English. The copy is wa
 ## 1. Confirm the input
 
 - Don't ask Jeremy for usage or cost readings. If he volunteers before and after readings himself, add a row to `COSTS.md` (date, before, after, cost = after − before); otherwise skip it.
+- With a draft, the slug is its file name unless Jeremy says otherwise, and the text, questions and key are already approved: skip the correction rule below for anything he has reviewed, but still fix an obvious typo you notice and mention it.
 - Check there is a title, 3–6 paragraphs and two open questions. If the open questions are missing, ask for them before writing anything. If a paragraph is very long (over ~150 words), say so and ask whether to keep it; don't split it yourself.
 - Suggest a slug (lowercase, dashes, e.g. `ijsland`) and the next visible number (`02`, `03`, …), based on `visibleJourneys` in `journeys/index.js`. Archived journeys do not count toward menu numbering. Match the number in `home.label`, and keep existing journey slugs and question order unchanged. Ask only if unclear.
 - Correct clear grammatical, spelling and factual errors in the text and open questions yourself, without asking. Keep each fix minimal, in Jeremy's wording and style, and change nothing else (no rewriting for style, no added or removed content). Check the facts you are unsure of before writing; if something is only doubtful or disputed, leave it and mention it. Carry each fix through to the chapter labels, questions and model answers.
 
 ## 2. `journeys/<slug>/text.md`
 
-`# Title`, a blank line, then the paragraphs as supplied (with only the corrections from step 1), separated by blank lines. `*word*` marks emphasis. A paragraph may end in a list: put each item on its own line starting with `- `, directly under the paragraph with no blank line, and the app shows them as bullet points. Nothing else in the file: the open questions go in `journey.js`, not here, and subheadings in the supplied text become chapter titles.
+With a draft, take the title and everything up to `## Open vragen`; nothing from the later sections goes in this file. `# Title`, a blank line, then the paragraphs as supplied (with only the corrections from step 1), separated by blank lines. `*word*` marks emphasis. A paragraph may end in a list: put each item on its own line starting with `- `, directly under the paragraph with no blank line, and the app shows them as bullet points. Nothing else in the file: the open questions go in `journey.js`, not here, and subheadings in the supplied text become chapter titles.
 
 ## 3. `journeys/<slug>/journey.js`
 
@@ -30,7 +36,7 @@ Default export following the Taiwan schema: `slug`, `name` (short, for the switc
 
 - **Chapters:** one per paragraph, in order. Each has `title`, `short`, `label` (CAPS place/theme line), `icon` (one typographic symbol such as ♧ ❧ ✳ ☼), `aside`, `caption`, `note`. `variants` is optional (illustration switcher buttons, like Taiwan's chapter 4).
 - **Glossary:** 5–10 words that are hard for a young reader, written exactly as they appear in the text (including inflection, e.g. `revolutionairs`). Definitions are one short, child-friendly sentence.
-- **7 multiple-choice questions:** 4 options each, one clearly correct and answerable from the text alone.
+- **7 multiple-choice questions:** **if the draft has them, use them**: same order, same options, same correct letter and explanations, with `chapter` set to the paragraph number minus one. First check that each still fits the text if Jeremy edited it, and if one no longer does, fix it and mention it. Only if `npm run check` flags an option-length cue, reword the options (never the order or the correct letter) until it passes. **If there are none, write them yourself** using the rules below. Either way: 4 options each, one clearly correct and answerable from the text alone.
   - Spread the correct answers over A–D (no letter more than 3 times).
   - Cover every chapter at least once and set `chapter` to where the answer is.
   - Include at least one cause-and-effect question and one word-in-context question. The last question asks for the main message of the whole text.
@@ -42,8 +48,8 @@ Default export following the Taiwan schema: `slug`, `name` (short, for the switc
     - Per journey, the correct option is the longest in 1 or 2 questions and the shortest in 1 or 2 (ties count; a question whose four options are exactly equally long is skipped), and in no question is it more than 25% and 8 characters longer than every wrong option. Too few counts as a cue too: if the answer is never the longest or shortest, a reader learns to skip those. `npm run check` enforces all of this.
     - After adjusting lengths, reread every question: the correct option must still be the one the text supports, and every option must sound like something a person would write.
   - `explanation` points back to what the text says, in one or two sentences.
-- **2 open questions:** Jeremy's two questions, word for word (apart from corrections from step 1) and in his order. You add `label` (`TEKSTBEGRIP & ANALYSE` or `WOORDENSCHAT`), `chapter` (the chapter to reread) and `model`: an example answer in simple sentences, taken from the text, that Alex can compare with.
-- Write the multiple-choice questions so they don't give away the answers to the open questions.
+- **2 open questions:** Jeremy's two questions, word for word (apart from corrections from step 1) and in his order. A draft already has `label`, the paragraph (`chapter` = paragraph number minus one) and `model`; use them. Otherwise you add `label` (`TEKSTBEGRIP & ANALYSE` or `WOORDENSCHAT`), `chapter` (the chapter to reread) and `model`: an example answer in simple sentences, taken from the text, that Alex can compare with.
+- Write (or, with a draft, check) the multiple-choice questions so they don't give away the answers to the open questions.
 - **Order is permanent once published.** Saved answers are stored by index, so never reorder, insert or remove questions of a journey Alex may have used.
 
 ## 4. `journeys/<slug>/art.js`
