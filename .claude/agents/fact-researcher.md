@@ -25,4 +25,4 @@ Use `node scripts/research.mjs` from the repository root (run it with no argumen
 3. **Vivid details:** 5–8 verified specifics a young reader would find striking (numbers, names, odd facts, short quotes), each with its source.
 4. **Not found:** anything you tried to confirm and could not.
 
-Do not invent or round facts, and say so when a source disagrees with another. Never include a school's name or URL in the sheet; write "bron van school" instead.
+Do not invent or round facts, and say so when a source disagrees with another. Never include a school's name or URL in the sheet; write "school source" instead.

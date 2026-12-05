@@ -1,4 +1,5 @@
-// Checks a /write-text draft before it goes to Jeremy or into /new-journey. Run: npm run check:draft -- <slug> [--words=450] [--open=2] [--text]
+// Checks a /write-text draft before it goes to Jeremy or into /new-journey. Run: npm run check:draft -- <slug> [--words=450] [--open=2] [--text] [--budget=90,90,100,90,80]
+// --budget warns when a paragraph is more than 15% over its planned word budget.
 // --text checks only the title, paragraphs and word count (use it right after writing the text, before the questions).
 // It uses the same multiple-choice rules as `npm run check` (scripts/lib/quiz-rules.mjs).
 import { readFile } from 'node:fs/promises';
@@ -7,7 +8,7 @@ import { checkQuizRules } from './lib/quiz-rules.mjs';
 const slug = process.argv.slice(2).find(a => !a.startsWith('--'));
 const flag = (name, fallback) => Number(process.argv.find(a => a.startsWith(`--${name}=`))?.split('=')[1]) || fallback;
 const targetWords = flag('words', 450), targetOpen = flag('open', 2);
-if (!slug) { console.log('Usage: npm run check:draft -- <slug> [--words=450] [--open=2] [--text]'); process.exit(1); }
+if (!slug) { console.log('Usage: npm run check:draft -- <slug> [--words=450] [--open=2] [--text] [--budget=90,90,100,90,80]'); process.exit(1); }
 
 const errors = [], warnings = [];
 const fail = m => errors.push(m), warn = m => warnings.push(m);
@@ -30,6 +31,9 @@ if (paragraphs.length < 3 || paragraphs.length > 6) fail(`needs 3–6 paragraphs
 const perParagraph = paragraphs.map(words), total = perParagraph.reduce((a, b) => a + b, 0);
 const low = Math.round(targetWords * 0.9), high = Math.round(targetWords * 1.1);
 if (total < low || total > high) fail(`${total} words; target ${targetWords} (${low}–${high})`);
+const budget = (process.argv.find(a => a.startsWith('--budget='))?.split('=')[1] ?? '').split(',').map(Number).filter(Boolean);
+if (budget.length && budget.length !== paragraphs.length) warn(`--budget lists ${budget.length} values for ${paragraphs.length} paragraphs`);
+else budget.forEach((b, i) => { if (perParagraph[i] > b * 1.15) warn(`paragraph ${i + 1} has ${perParagraph[i]} words; its budget is ${b} (trim to ${Math.round(b * 1.15)} or less)`); });
 perParagraph.forEach((n, i) => {
   if (n > 150) fail(`paragraph ${i + 1} has ${n} words (max about 150)`);
   if (n < 40) warn(`paragraph ${i + 1} has only ${n} words`);

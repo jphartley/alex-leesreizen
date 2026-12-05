@@ -19,11 +19,11 @@ Jeremy supplies a story idea (sometimes detailed, sometimes a single line), a UR
 
 If there is neither an idea, a topic nor a URL, ask for one and nothing else.
 
-**Always write a fresh draft.** An existing file in `drafts/` is not an input: don't read it, reuse it or verify it instead of writing. Only if Jeremy says to continue with or revise an existing draft, work on that file. If the suggested slug is already taken, use another (for example with `-2`) rather than overwriting.
+**Always write a fresh draft.** An existing file in `drafts/` is not an input: don't read it, reuse it or verify it instead of writing. If one looks related to this idea (similar slug), say so in one line in the review note (“an older draft `<file>` exists, ignored”) so Jeremy can delete one. Only if Jeremy says to continue with or revise an existing draft, work on that file. If the suggested slug is already taken, use another (for example with `-2`) rather than overwriting.
 
 ## 2. Plan the shape
 
-Decide the number of paragraphs (about one per 90 words: 450 words is 5, never fewer than 3 or more than 6, none over about 150 words) and give each one a clear idea and a word budget that adds up to the target. Each paragraph becomes a chapter with its own illustration and quiz questions. Keep the plan to a few lines in your head or notes; don't show it.
+Decide the number of paragraphs (about one per 90 words: 450 words is 5, never fewer than 3 or more than 6, none over about 150 words) and give each one a clear idea and a word budget that adds up to the target. Each paragraph becomes a chapter with its own illustration and quiz questions. Keep the plan to a few lines in your head or notes; don't show it. Check the other journeys for overlap: `grep -il "<key name>" journeys/*/text.md` for the two or three central names (for example Toriyama), and for any hit read only the matching sentences (`grep -h`). Stay consistent with them and don't repeat a fact word for word; a short, accurate nod to an earlier journey is fine.
 
 ## 3. Write the text from your knowledge
 
@@ -33,7 +33,7 @@ Decide the number of paragraphs (about one per 90 words: 450 words is 5, never f
 - **Default level (Begrijpend Lezen VWO 1):** mostly sentences of 10–20 words with some longer ones using a clause or two, everyday vocabulary with a handful of harder or subject words (explained), concrete examples and names instead of abstractions, and a text that can be understood on a first read but rewards a second. If Jeremy names another level, shift the sentence length, vocabulary and abstraction to fit it.
 - Warm and curious, suitable for a young reader. No cliffhangers or pressure, and no references to other journeys unless they are real and accurate.
 - Where memory is vague, write the sentence so that it stays true (or mark it to check in step 4), never guess a date, a number or a name.
-- **Save the text first and check its length now.** You can't count words in your head, and the questions depend on the text, so trimming later means rewriting them. Write only the title and paragraphs to `drafts/<slug>.md` (suggest a slug; see `journeys/index.js` for the ones in use), run `npm run check:draft -- <slug> --text --words=<target>`, and fix the length before going on. Rerun it after any later change to the text.
+- **Save the text first and check its length now.** You can't count words in your head, and the questions depend on the text, so trimming later means rewriting them. Write only the title and paragraphs to `drafts/<slug>.md` (suggest a slug; see `journeys/index.js` for the ones in use), run `npm run check:draft -- <slug> --text --words=<target> --budget=<your per-paragraph budgets, comma-separated>`, and fix the length (including any paragraph it warns about) before going on. Rerun it after any later change to the text.
 
 ## 4. Verify and enrich (quick mode, the default)
 
@@ -47,14 +47,14 @@ Accuracy matters more than anything else here; Alex learns from this text.
    - `web "<query>"` for a general search, then `page <url>` on the useful results. (The `WebSearch` tool often fails in this setup; don't rely on it.)
    - Britannica, World History Encyclopedia, Smithsonian, Encyclopedia.com, Historiek and the Library of Congress answer 403, and `page` skips PDFs: don't try them. `web` is often rate-limited (429); one failure means don't use it again this run.
    - A source that fails, times out or returns nothing is dropped, never retried. Move to the next one. A disambiguation page (`wiki` lists the candidates) needs a second call with the exact title.
-3. **Apply the source rule.** Every risky claim needs a source **outside Wikipedia** (a cited page, a paper, a museum, university, government or established news site). If you only find Wikipedia, keep the claim only if it is settled and widely documented, say “alleen Wikipedia” in the notes, and never write “bevestigd” for it. Settled facts with one reliable source are fine.
-4. **Don't chase.** Make at most two attempts per claim to find a source outside Wikipedia. For pop-culture and mythology details outside sources are often unreachable from here; “alleen Wikipedia” is then the expected, honest outcome for settled facts. Spend the effort on the claims that are numeric, superlative or disputed. When a page gives both a duration and dates, check that they agree, and leave out a number that contradicts itself.
+3. **Apply the source rule.** Every risky claim needs a source **outside Wikipedia** (a cited page, a paper, a museum, university, government or established news site). If you only find Wikipedia, keep the claim only if it is settled and widely documented, say “Wikipedia only” in the notes, and never write “confirmed” for it. Settled facts with one reliable source are fine.
+4. **Don't chase.** Make at most two attempts per claim to find a source outside Wikipedia. For pop-culture and mythology details outside sources are often unreachable from here; “Wikipedia only” is then the expected, honest outcome for settled facts. Spend the effort on the claims that are numeric, superlative or disputed. When a page gives both a duration and dates, check that they agree, and leave out a number that contradicts itself.
 5. **Fix and attribute.** Correct what is wrong. Attribute myths, legends and disputed origins (“volgens de legende”, “volgens sommige onderzoekers”) and never present a disputed link as settled. Include superlatives only when a source states them. If Jeremy's idea contains a doubtful claim, write it the accurate way and note the difference.
 6. **Enrich.** While looking things up, keep an eye out for one to three verified details that would delight a young reader (a number, a name, an odd fact, a short quote) and work them into the text, swapping out weaker sentences so the length stays on budget.
 
 A school URL is source material too: check its facts like any other source. Don't copy sentences from any source.
 
-**Privacy.** The repository is public. Never put a school's name, a school URL, or personal details about Alex beyond his first name into the draft, the notes or any committed file. List a school page in the notes only as “bron van school”.
+**Privacy.** The repository is public. Never put a school's name, a school URL, or personal details about Alex beyond his first name into the draft, the notes or any committed file. List a school page in the notes only as “school source”.
 
 ### 4b. Deep mode
 
@@ -110,10 +110,12 @@ Uitleg: …
 
 ## Bronnen en controle
 
-- Each risky claim: bevestigd door <source URL>, or “alleen Wikipedia”
+(Write this section in English; the text, questions and answers stay Dutch.)
+
+- Each risky claim: confirmed by <source URL>, or “Wikipedia only”
 - Uncertain or disputed claims and how the text words them
 - Where the text differs from Jeremy's idea, and why
-- A school page only as “bron van school”
+- A school page only as “school source”
 ```
 
 The text is everything between the `# Title` line and `## Open vragen`. Then run

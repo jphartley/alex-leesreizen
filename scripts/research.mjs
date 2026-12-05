@@ -59,7 +59,7 @@ const sentences = text => text.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])|\n+/).map(s =
 const grep = (text, terms) => {
   const list = String(terms).split(/[,;|]/).map(t => t.trim().replace(/^["']|["']$/g, '').toLowerCase()).filter(Boolean);
   const hits = sentences(text).filter(s => list.some(t => s.toLowerCase().includes(t)));
-  return hits.length ? hits.map(s => `- ${s}`).join('\n') : `(no sentence mentions: ${list.join(', ')})`;
+  return hits.length ? `${hits.length} matching sentence${hits.length > 1 ? 's' : ''}${hits.length > 8 ? ' (narrow the terms if the output is cut)' : ''}:\n${hits.map(s => `- ${s}`).join('\n')}` : `(no sentence mentions: ${list.join(', ')})`;
 };
 
 const commands = {
