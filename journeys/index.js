@@ -27,7 +27,8 @@ import sanskriet from './sanskriet/journey.js';
 import grondwet from './grondwet/journey.js';
 import magicBus from './magic-bus/journey.js';
 import rishikesh from './rishikesh/journey.js';
+import apenkoning from './apenkoning/journey.js';
 
-export const journeys = [taiwan, smakenVerleden, hongkong, tempels, pizza, a350, website, kowloon, kowloonOpus, shooters, manga, ketiKoti, mangawereld, halloween, godenwereld, pokemonKnuffels, pokemonMythes, ocarina, antonDeKom, alettaJacobs, zelda3d, nozems, zeldaMythen, zeldaTijdlijn, sanskriet, grondwet, magicBus, rishikesh];
+export const journeys = [taiwan, smakenVerleden, hongkong, tempels, pizza, a350, website, kowloon, kowloonOpus, shooters, manga, ketiKoti, mangawereld, halloween, godenwereld, pokemonKnuffels, pokemonMythes, ocarina, antonDeKom, alettaJacobs, zelda3d, nozems, zeldaMythen, zeldaTijdlijn, sanskriet, grondwet, magicBus, rishikesh, apenkoning];
 // Only active journeys appear on the landing page and in the header switcher.
 export const visibleJourneys = journeys.filter(j => !j.archived);

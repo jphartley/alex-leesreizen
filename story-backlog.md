@@ -6,7 +6,6 @@ Ideas for future journeys. Nothing here is committed to; when one is picked, Jer
 
 ## Next up
 
-- **Hanuman, Sun Wukong, Son Goku:** the monkey god of the Ramayana travelled with Buddhism to China, became the Monkey King in *Journey to the West*, and then Goku in Dragon Ball. Builds on the Toriyama section of journey 10 and the Ramayana, and links India, China and Japan. Natural game: the monkey leaps from stone to stone, or the cloud carries him from journey to journey.
 
 ## Asia: cross-border
 
