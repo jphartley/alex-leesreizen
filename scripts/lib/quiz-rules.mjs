@@ -7,14 +7,15 @@ export function checkQuizRules(questions, chapterCount) {
   // Option length must not give the answer away: young readers learn to pick the longest option.
   // Questions whose four options are exactly equally long give nothing away and are skipped.
   if (questions.every(q => Array.isArray(q.options) && q.options.length === 4)) {
-    const sizes = questions.map(q => {
+    const sizes = questions.map((q, i) => {
       const lens = q.options.map(o => String(o).length), c = lens[q.answer], wrong = lens.filter((_, k) => k !== q.answer);
-      return { c, max: Math.max(...wrong), min: Math.min(...wrong) };
+      return { n: i + 1, c, max: Math.max(...wrong), min: Math.min(...wrong) };
     }).filter(s => s.min !== s.max || s.c !== s.max);
-    const longest = sizes.filter(s => s.c >= s.max).length, shortest = sizes.filter(s => s.c <= s.min).length;
+    const longestAt = sizes.filter(s => s.c >= s.max).map(s => s.n), shortestAt = sizes.filter(s => s.c <= s.min).map(s => s.n);
+    const longest = longestAt.length, shortest = shortestAt.length, at = list => list.length ? ` (questions ${list.join(', ')})` : '';
     // Both caps and floors: a correct answer that is never the longest or shortest is a cue too.
-    if (longest < 1 || longest > 2) errors.push(`correct answer is the longest option in ${longest} of ${questions.length} questions (needs 1–2)`);
-    if (shortest < 1 || shortest > 2) errors.push(`correct answer is the shortest option in ${shortest} of ${questions.length} questions (needs 1–2)`);
+    if (longest < 1 || longest > 2) errors.push(`correct answer is the longest option in ${longest} of ${questions.length} questions${at(longestAt)} (needs 1–2)`);
+    if (shortest < 1 || shortest > 2) errors.push(`correct answer is the shortest option in ${shortest} of ${questions.length} questions${at(shortestAt)} (needs 1–2)`);
     questions.forEach((q, i) => {
       const c = q.options[q.answer].length, max = Math.max(...q.options.filter((_, k) => k !== q.answer).map(o => o.length));
       if (c > max * 1.25 && c - max >= 8) errors.push(`question ${i + 1}: correct answer is clearly longer than every wrong option (${c} vs ${max} characters)`);

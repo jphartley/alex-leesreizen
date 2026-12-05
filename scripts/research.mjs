@@ -17,23 +17,38 @@ const USAGE = `Commands (all output is capped; --max=N sets the character cap, d
        [--grep=term,term]                     only the sentences that mention a term
        [--refs]                               the pages Wikipedia cites (use these as independent sources)
   papers "<query>" [--n=5]                    scholarly works with abstracts (OpenAlex)
-  page <url> [--grep=term,term]               any web page as plain text (some sites answer 403)
-  web "<query>" [--n=8]                       general web search (Brave); results are links, then use "page"`;
+  page <url> [--grep=term,term]               any web page as plain text (8 s timeout; PDFs and 403 sites are skipped)
+  web "<query>" [--n=8]                       general web search (Brave, often rate-limited); results are links, then use "page"
+
+Quote every argument that has spaces or apostrophes, the whole --grep=... included:
+  node scripts/research.mjs wiki "Journey to the West" "--grep=Wu Cheng'en,Xuanzang"
+Run lookups as separate parallel tool calls, not chained with & in one shell command."`;
 
 // Node's fetch uses its own certificate list and fails behind some corporate proxies; curl uses the system's.
 // So try fetch first and fall back to curl on a network or certificate error (HTTP errors are final).
-const curl = async (url, as) => {
-  const { stdout } = await promisify(execFile)('curl', ['-sSL', '--max-time', '15', '-A', UA, '-w', '\n%{http_code}', url], { maxBuffer: 20e6 });
+const PDF = 'PDF skipped (too big and not searchable here). Use an HTML source instead, or papers.';
+const curl = async (url, as, { timeout, limit }) => {
+  const args = ['-sSL', '--max-time', String(timeout / 1000), '-A', UA, '-w', '\n%{http_code}'];
+  if (limit) args.push('-r', `0-${limit}`);
+  const { stdout } = await promisify(execFile)('curl', [...args, url], { maxBuffer: 20e6 });
   const status = Number(stdout.slice(stdout.lastIndexOf('\n') + 1)), body = stdout.slice(0, stdout.lastIndexOf('\n'));
   if (status >= 400) throw new Error(`${status} for ${url}`);
+  if (body.startsWith('%PDF')) throw new Error(PDF);
   return as === 'json' ? JSON.parse(body) : body;
 };
-const get = async (url, as = 'text') => {
+const get = async (url, as = 'text', { timeout = 12000, limit = 0 } = {}) => {
   let res;
-  try { res = await fetch(url, { headers: { 'user-agent': UA, accept: as === 'json' ? 'application/json' : 'text/html,*/*' }, signal: AbortSignal.timeout(15000), redirect: 'follow' }); }
-  catch { return curl(url, as); }
+  try { res = await fetch(url, { headers: { 'user-agent': UA, accept: as === 'json' ? 'application/json' : 'text/html,*/*' }, signal: AbortSignal.timeout(timeout), redirect: 'follow' }); }
+  catch (e) { if (e.name === 'TimeoutError') throw new Error(`timed out after ${timeout / 1000} s: ${url}`); return curl(url, as, { timeout, limit }); }
   if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
-  return as === 'json' ? res.json() : res.text();
+  if (as === 'json') return res.json();
+  if (/pdf/i.test(res.headers.get('content-type') ?? '')) { res.body?.cancel(); throw new Error(PDF); }
+  if (!limit) return res.text();
+  // Read at most `limit` bytes of a big page.
+  const reader = res.body.getReader(), chunks = []; let size = 0;
+  while (size < limit) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); size += value.length; }
+  reader.cancel().catch(() => {});
+  return Buffer.concat(chunks).toString('utf8');
 };
 const cap = (text, n = max) => text.length > n ? `${text.slice(0, n).trimEnd()}\n… [cut at ${n} characters; use --section, --grep or --max]` : text;
 const strip = html => html.replace(/<(script|style|noscript|svg|nav|header|footer|form)[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ')
@@ -42,7 +57,7 @@ const strip = html => html.replace(/<(script|style|noscript|svg|nav|header|foote
   .replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
 const sentences = text => text.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])|\n+/).map(s => s.trim()).filter(s => s.length > 20);
 const grep = (text, terms) => {
-  const list = String(terms).split(',').map(t => t.trim().toLowerCase()).filter(Boolean);
+  const list = String(terms).split(/[,;|]/).map(t => t.trim().replace(/^["']|["']$/g, '').toLowerCase()).filter(Boolean);
   const hits = sentences(text).filter(s => list.some(t => s.toLowerCase().includes(t)));
   return hits.length ? hits.map(s => `- ${s}`).join('\n') : `(no sentence mentions: ${list.join(', ')})`;
 };
@@ -59,14 +74,19 @@ const commands = {
     const base = `https://${lang}.wikipedia.org/w/api.php?format=json&redirects=1&titles=${encodeURIComponent(title)}`;
     if (flags.refs) {
       const data = await get(`https://${lang}.wikipedia.org/w/api.php?action=parse&format=json&redirects=1&prop=externallinks&page=${encodeURIComponent(title)}`, 'json');
-      const skip = /(wikipedia|wikimedia|wikidata|mediawiki|wikisource|wikiquote|wikibooks)\.org|web\.archive\.org|worldcat\.org|isbnsearch|google\.com\/books|books\.google/i;
+      const skip = /(wikipedia|wikimedia|wikidata|mediawiki|wikisource|wikiquote|wikibooks)\.org|web\.archive\.org|worldcat\.org|isbnsearch|google\.com\/books|books\.google|bilibili|youku|youtube|youtu\.be|boxofficemojo|imdb\.com|fandom\.com|wikia|rottentomatoes|amazon\.|goodreads|facebook|twitter\.com|x\.com|instagram|tiktok|netflix|crunchyroll|archive\.is|archive\.ph|britannica\.com|worldhistory\.org|si\.edu|encyclopedia\.com|historiek\.net|loc\.gov/i;
       const links = [...new Set(data.parse.externallinks.filter(u => !skip.test(u)))];
-      console.log(`${links.length} cited pages outside Wikipedia for "${data.parse.title}" (first 40):\n${links.slice(0, 40).join('\n')}`);
+      console.log(`${links.length} cited pages outside Wikipedia for "${data.parse.title}" (first 40):\n${links.slice(0, 40).map(u => /\.pdf($|\?)/i.test(u) ? `${u}  (pdf: skipped by "page")` : u).join('\n')}`);
       return;
     }
-    const data = await get(`${base}&action=query&prop=extracts&explaintext=1`, 'json');
+    const data = await get(`${base}&action=query&prop=extracts|pageprops&ppprop=disambiguation&explaintext=1`, 'json');
     const page = Object.values(data.query.pages)[0];
     if (page.missing !== undefined) { console.log(`No ${lang}.wikipedia.org page called "${title}". Try: find "${title}"`); return; }
+    if (page.pageprops?.disambiguation !== undefined) {
+      const options = page.extract.split('\n').map(l => l.trim()).filter(l => l && !/^=/.test(l)).slice(1, 16).map(l => `  ${l.slice(0, 110)}`);
+      console.log(`"${page.title}" is a disambiguation page. Candidates:\n${options.join('\n')}\nRun wiki again with the exact title.`);
+      return;
+    }
     const text = page.extract, head = `${page.title}: https://${lang}.wikipedia.org/wiki/${encodeURIComponent(page.title.replace(/ /g, '_'))}`;
     // Split on "== Heading ==" lines; the part before the first heading is the intro.
     const parts = [{ name: '(intro)', text: '' }];
@@ -99,13 +119,21 @@ const commands = {
     if (!data.results.length) console.log('(no results)');
   },
   async page() {
-    const html = await get(args[0]);
+    const html = await get(args[0], 'text', { timeout: 8000, limit: 1.5e6 });
     const text = strip(html);
     console.log(`${args[0]} (${text.length} characters of text)\n${cap(flags.grep ? grep(text, flags.grep) : text)}`);
   },
   async web() {
     const q = args.join(' '), n = Number(flags.n) || 8;
-    const html = await get(`https://search.brave.com/search?q=${encodeURIComponent(q)}`);
+    const url = `https://search.brave.com/search?q=${encodeURIComponent(q)}`;
+    let html;
+    try { html = await get(url); }
+    catch (e) {
+      if (!/429/.test(e.message)) throw e;
+      await new Promise(r => setTimeout(r, 2500));
+      try { html = await get(url); }
+      catch { console.log('web: the search engine is rate-limiting (429) and no other engine works from here. Use find, wiki --refs, papers or page instead; do not retry web.'); process.exit(1); }
+    }
     const blocks = html.split(/<div class="snippet [^"]*"/).slice(1);
     let shown = 0;
     for (const b of blocks) {

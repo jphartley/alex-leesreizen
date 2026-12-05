@@ -7,7 +7,7 @@ description: Write the Dutch reading text, open questions and multiple-choice qu
 
 Jeremy supplies a story idea (sometimes detailed, sometimes a single line), a URL (sometimes from Alex's school) or a research topic. You write the Dutch reading text, two open questions with model answers and seven multiple-choice questions, verify and enrich the facts, and save everything as a draft. By default you then **stop** so Jeremy can read it; `/new-journey` turns the approved draft into a journey.
 
-**Project instructions.** Work from the repository root and follow `AGENTS.md`. All output for Alex is Dutch; this file, notes to Jeremy and commit messages are English. Speed and cost matter: a run should take a couple of minutes, not ten. Don't read files you don't need, don't fetch whole pages, and run independent lookups in parallel.
+**Project instructions.** Work from the repository root and follow `AGENTS.md`. All output for Alex is Dutch; this file, notes to Jeremy and commit messages are English. Speed and cost matter: a run should take a couple of minutes, not ten. Don't read files you don't need, don't fetch whole pages, and run independent lookups in parallel. Send a one-line status message before each long step (research, writing the draft) so Jeremy sees progress.
 
 ## 1. Read the input
 
@@ -33,21 +33,24 @@ Decide the number of paragraphs (about one per 90 words: 450 words is 5, never f
 - **Default level (Begrijpend Lezen VWO 1):** mostly sentences of 10–20 words with some longer ones using a clause or two, everyday vocabulary with a handful of harder or subject words (explained), concrete examples and names instead of abstractions, and a text that can be understood on a first read but rewards a second. If Jeremy names another level, shift the sentence length, vocabulary and abstraction to fit it.
 - Warm and curious, suitable for a young reader. No cliffhangers or pressure, and no references to other journeys unless they are real and accurate.
 - Where memory is vague, write the sentence so that it stays true (or mark it to check in step 4), never guess a date, a number or a name.
+- **Save the text first and check its length now.** You can't count words in your head, and the questions depend on the text, so trimming later means rewriting them. Write only the title and paragraphs to `drafts/<slug>.md` (suggest a slug; see `journeys/index.js` for the ones in use), run `npm run check:draft -- <slug> --text --words=<target>`, and fix the length before going on. Rerun it after any later change to the text.
 
 ## 4. Verify and enrich (quick mode, the default)
 
 Accuracy matters more than anything else here; Alex learns from this text.
 
 1. **List the claims** in the draft. Mark the **risky** ones: dates, numbers, quantities, names and titles, “the first / biggest / oldest”, who said or did what, cause-and-effect, anything disputed, and anything the story hangs on. Plain common knowledge needs no lookup.
-2. **Look them up** with `node scripts/research.mjs` (run it with no arguments for the commands), all independent lookups in one parallel batch, about 8 in total:
+2. **Look them up** with `node scripts/research.mjs` (run it with no arguments for the commands), about 8 successful lookups in total. Issue them as **separate parallel tool calls**, never chained with `&` in one shell command (one apostrophe breaks the whole batch), and quote every argument that has spaces or apostrophes, including the whole `--grep=...` (`"--grep=Wu Cheng'en,Hu Shih"`):
    - `find "<query>"` and `wiki "<Title>" --grep=term,term` (or `--section=Name`) for quick, capped answers. `--lang=nl` for Dutch topics.
    - `wiki "<Title>" --refs` lists the pages Wikipedia cites; open the best with `page <url> --grep=term`. This is how you get a source that is not Wikipedia.
    - `papers "<query>"` for scholarly work, especially when something is disputed.
    - `web "<query>"` for a general search, then `page <url>` on the useful results. (The `WebSearch` tool often fails in this setup; don't rely on it.)
-   - Britannica, World History Encyclopedia, Smithsonian, Encyclopedia.com, Historiek and the Library of Congress answer 403: skip them.
+   - Britannica, World History Encyclopedia, Smithsonian, Encyclopedia.com, Historiek and the Library of Congress answer 403, and `page` skips PDFs: don't try them. `web` is often rate-limited (429); one failure means don't use it again this run.
+   - A source that fails, times out or returns nothing is dropped, never retried. Move to the next one. A disambiguation page (`wiki` lists the candidates) needs a second call with the exact title.
 3. **Apply the source rule.** Every risky claim needs a source **outside Wikipedia** (a cited page, a paper, a museum, university, government or established news site). If you only find Wikipedia, keep the claim only if it is settled and widely documented, say “alleen Wikipedia” in the notes, and never write “bevestigd” for it. Settled facts with one reliable source are fine.
-4. **Fix and attribute.** Correct what is wrong. Attribute myths, legends and disputed origins (“volgens de legende”, “volgens sommige onderzoekers”) and never present a disputed link as settled. Include superlatives only when a source states them. If Jeremy's idea contains a doubtful claim, write it the accurate way and note the difference.
-5. **Enrich.** While looking things up, keep an eye out for one to three verified details that would delight a young reader (a number, a name, an odd fact, a short quote) and work them into the text, swapping out weaker sentences so the length stays on budget.
+4. **Don't chase.** Make at most two attempts per claim to find a source outside Wikipedia. For pop-culture and mythology details outside sources are often unreachable from here; “alleen Wikipedia” is then the expected, honest outcome for settled facts. Spend the effort on the claims that are numeric, superlative or disputed. When a page gives both a duration and dates, check that they agree, and leave out a number that contradicts itself.
+5. **Fix and attribute.** Correct what is wrong. Attribute myths, legends and disputed origins (“volgens de legende”, “volgens sommige onderzoekers”) and never present a disputed link as settled. Include superlatives only when a source states them. If Jeremy's idea contains a doubtful claim, write it the accurate way and note the difference.
+6. **Enrich.** While looking things up, keep an eye out for one to three verified details that would delight a young reader (a number, a name, an odd fact, a short quote) and work them into the text, swapping out weaker sentences so the length stays on budget.
 
 A school URL is source material too: check its facts like any other source. Don't copy sentences from any source.
 
@@ -73,7 +76,7 @@ Keep the multiple-choice questions from giving away the open questions' answers,
 
 ## 6. Save the draft and check it
 
-Suggest a slug (lowercase, dashes; see `journeys/index.js` for the ones in use) and write `drafts/<slug>.md` (the folder is gitignored) in exactly this layout, so `/new-journey` can read it:
+Complete `drafts/<slug>.md` (the folder is gitignored; the text is already in it from step 3) in exactly this layout, so `/new-journey` can read it:
 
 ```markdown
 # Titel: Ondertitel
@@ -119,7 +122,7 @@ The text is everything between the `# Title` line and `## Open vragen`. Then run
 npm run check:draft -- <slug> --words=<target> --open=<number of open questions>
 ```
 
-and fix every error before going on. It checks the word count (target ±10%, per paragraph), the paragraph and question counts, the draft layout, and the same multiple-choice rules as `npm run check` (option lengths, answer-letter spread, paragraph coverage). Finally reread the text once for Dutch grammar and spelling.
+straight after writing, and expect one fix pass: the first draft usually breaks the option-length rule even when written with it in mind. The check names the questions that break a rule; fix those by shortening the correct option or giving the wrong options the same kind of concrete detail, then rerun it. Fix every error before going on. It checks the word count (target ±10%, per paragraph), the paragraph and question counts, the draft layout, and the same multiple-choice rules as `npm run check` (option lengths, answer-letter spread, paragraph coverage). Finally reread the text once for Dutch grammar and spelling.
 
 ## 7. Stop for review (default)
 

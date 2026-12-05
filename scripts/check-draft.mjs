@@ -1,4 +1,5 @@
-// Checks a /write-text draft before it goes to Jeremy or into /new-journey. Run: npm run check:draft -- <slug> [--words=450] [--open=2]
+// Checks a /write-text draft before it goes to Jeremy or into /new-journey. Run: npm run check:draft -- <slug> [--words=450] [--open=2] [--text]
+// --text checks only the title, paragraphs and word count (use it right after writing the text, before the questions).
 // It uses the same multiple-choice rules as `npm run check` (scripts/lib/quiz-rules.mjs).
 import { readFile } from 'node:fs/promises';
 import { checkQuizRules } from './lib/quiz-rules.mjs';
@@ -6,7 +7,7 @@ import { checkQuizRules } from './lib/quiz-rules.mjs';
 const slug = process.argv.slice(2).find(a => !a.startsWith('--'));
 const flag = (name, fallback) => Number(process.argv.find(a => a.startsWith(`--${name}=`))?.split('=')[1]) || fallback;
 const targetWords = flag('words', 450), targetOpen = flag('open', 2);
-if (!slug) { console.log('Usage: npm run check:draft -- <slug> [--words=450] [--open=2]'); process.exit(1); }
+if (!slug) { console.log('Usage: npm run check:draft -- <slug> [--words=450] [--open=2] [--text]'); process.exit(1); }
 
 const errors = [], warnings = [];
 const fail = m => errors.push(m), warn = m => warnings.push(m);
@@ -33,6 +34,15 @@ perParagraph.forEach((n, i) => {
   if (n > 150) fail(`paragraph ${i + 1} has ${n} words (max about 150)`);
   if (n < 40) warn(`paragraph ${i + 1} has only ${n} words`);
 });
+
+const textOnly = process.argv.includes('--text');
+if (textOnly) {
+  console.log(`${slug}: ${total} words in ${paragraphs.length} paragraphs (${perParagraph.join(' + ')}); target ${targetWords} (${low}–${high}).`);
+  for (const w of warnings) console.log(`warning  ${w}`);
+  for (const e of errors) console.log(`error    ${e}`);
+  console.log(errors.length ? `${errors.length} error(s).` : 'Text OK.');
+  process.exit(errors.length ? 1 : 0);
+}
 
 // Open questions: "1. TEKSTBEGRIP & ANALYSE · alinea 2[, 4]", the question, then "Modelantwoord:".
 const parseAlinea = text => [...String(text).matchAll(/\d+/g)].map(m => Number(m[0]));
