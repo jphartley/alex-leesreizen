@@ -24,6 +24,7 @@ At the end of each new journey, add one line: which kit pieces it used, what it 
 
 - 27 `rishikesh`: used `C`, `SKINS`, `frame`, `cloud`, `sparkle`, `heart`, `tuft`, `flower`, `hintBar` and `setupGame`; no figures (none fit). Drew its own Beatles (seated, with their instruments), monkey, peacock with a fan, marigold garland, temple tower, suspension bridge, river, seated and yoga people. Shareable maybe: the monkey, the peacock and the garland. Friction: nothing to note; `frame` and `SKINS` fitted as they were.
 - 28 `apenkoning`: used `C`, `SKINS`, `backdrop`, `label`, `sparkle`, `heart`, `cloud`, `tuft` and `armPath`; no figures (none fit). Drew its own `monkey()` (side view, with Hanuman and Sun Wukong dressings, three leg poses), the pilgrim monk, a boy with a tail and a girl with a radar, dragon balls and palms. Shareable maybe: the monkey and the palm. Friction: `frame` not needed (chapters use `backdrop` directly, like `grondwet`).
+- 29 `taklamakan`: used `C`, `SKINS`, `backdrop`, `label`, `sparkle`, `heart`, `cloud` and `tuft`; no figures (none fit). Drew its own camel (side view, with blanket and pack), explorer with a pith helmet, dead poplar, green shrub and palm, dune ripples, the Silk Road map and the green-belt ring map. Shareable maybe: the camel and the palm (a palm is now in `apenkoning` and `taklamakan`). Friction: nothing to note; `backdrop` fitted as it was.
 
 ## Past reviews
 
