@@ -16,6 +16,11 @@ export const SKINS = ['#e3b9a0', '#c99572', '#f0cdb4', '#a8775a', '#d7a988', '#8
 // scene. It fills its box (slice), like the hero.
 export const frame = (label, inner, defs = '') => `<svg viewBox="0 0 720 650" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">${defs ? `<defs>${defs}</defs>` : ''}${inner}</svg>`;
 
+// A palm tree standing on (x, y), h tall, its crown leaning lean pixels sideways; k scales the crown.
+// The default class 'palm' is for GSAP (use cls = '' for none). angles are the frond angles (each is drawn
+// twice, mirrored) and trunk the trunk width.
+export const palm = (x, y, h, lean = 0, { k = 1, cls = 'palm', angles = [-40, -10, 20], trunk = 5 } = {}) => `<g transform="translate(${x} ${y})"><g${cls ? ` class="${cls}"` : ''}><path d="M0 0Q${lean} ${-h / 2} ${lean * 1.6} ${-h}" stroke="#7a5f3e" stroke-width="${trunk * k}" fill="none" stroke-linecap="round"/><g transform="translate(${lean * 1.6} ${-h}) scale(${k})">${angles.map(a => `<path transform="rotate(${a})" d="M0 0Q18 -26 46 -14Q22 -10 0 0Z" fill="#4f7766"/><path transform="scale(-1 1) rotate(${a})" d="M0 0Q18 -26 46 -14Q22 -10 0 0Z" fill="#5f8a5c"/>`).join('')}</g></g></g>`;
+
 // The chapter frame (720×650): paper background, a soft disc and a dotted ring.
 export const backdrop = (bg, inner) => `<rect width="720" height="650" fill="${bg}"/><circle cx="360" cy="315" r="223" fill="${inner}"/><g fill="none" stroke="#bcb18d" opacity=".55"><circle cx="360" cy="315" r="247" stroke-dasharray="3 9"/></g>`;
 // A short label in the allowed sans-serif. Keep labels to a word or two.

@@ -1,10 +1,12 @@
 // De Taklamakan artwork: original SVG illustrations, all local, with no image services.
 // Every id is prefixed with the journey slug so several journeys can share a page.
-import { C, SKINS, backdrop, label, sparkle, heart, cloud, tuft } from '../../art-kit.js';
+import { C, SKINS, backdrop, label, sparkle, heart, cloud, tuft, palm } from '../../art-kit.js';
 
 const slug = 'taklamakan';
 const SAND = '#e7cd96', SAND_LIGHT = '#f0dcae', SAND_MID = '#d9b574', SAND_DARK = '#c99a5a', SAND_DEEP = '#b98a4c';
 const FUR = '#c9a572', FUR_DARK = '#a9845a';
+// Four fronds and a thicker trunk, with no GSAP class (chapter art only uses the m-* classes).
+const PALM = { angles: [-50, -15, 18, 50], trunk: 6, cls: '' };
 const ROOF = '#b76e55', WALL = '#d9b98c', WOOD = '#7a5f3e';
 
 // A camel seen from the side, standing on its origin (its feet), about 95 tall, facing right.
@@ -39,8 +41,6 @@ const deadPoplar = (x, y, h, k = 1) => `<g transform="translate(${x} ${y})"><pat
 // A small green tree or shrub standing on (x, y), r wide.
 const shrub = (x, y, r, fill = C.sage) => `<g transform="translate(${x} ${y})"><path d="M0 0V${-r * .9}" stroke="${C.woodDark}" stroke-width="${Math.max(1.5, r * .22)}"/><circle cy="${-r * 1.2}" r="${r}" fill="${fill}"/><circle cx="${r * .45}" cy="${-r * 1.5}" r="${r * .6}" fill="${C.moss}"/></g>`;
 
-// A palm tree standing on (x, y), h tall.
-const palm = (x, y, h, lean = 0) => `<g transform="translate(${x} ${y})"><path d="M0 0Q${lean} ${-h / 2} ${lean * 1.5} ${-h}" stroke="${WOOD}" stroke-width="6" fill="none" stroke-linecap="round"/><g transform="translate(${lean * 1.5} ${-h})">${[-50, -15, 18, 50].map(a => `<path transform="rotate(${a})" d="M0 0Q18 -28 48 -14Q24 -10 0 0Z" fill="#4f7766"/><path transform="scale(-1 1) rotate(${a})" d="M0 0Q18 -28 48 -14Q24 -10 0 0Z" fill="#5c8a72"/>`).join('')}</g></g>`;
 
 // Ripple lines on a dune: a few thin curved strokes.
 const ripples = (x, y, w, n = 3, op = .35) => `<g fill="none" stroke="#a97f45" stroke-width="2" stroke-linecap="round" opacity="${op}">${Array.from({ length: n }, (_, i) => `<path d="M${x + i * 14} ${y + i * 9}q${w / 4} -7 ${w / 2} 0t${w / 2} 0"/>`).join('')}</g>`;
@@ -68,7 +68,7 @@ function desert(id) {
 
 function silkRoad() {
   const peak = (x, y, w, h) => `<path d="M${x - w} ${y}L${x} ${y - h}L${x + w} ${y}Z" fill="#b9c6c4"/><path d="M${x} ${y - h}L${x + w * .3} ${y - h * .62}L${x - w * .1} ${y - h * .66}Z" fill="#f7f5ed"/>`;
-  const oasis = (x, y) => `<circle cx="${x}" cy="${y}" r="17" fill="#8fb27d"/><circle cx="${x}" cy="${y}" r="17" fill="none" stroke="#6f9463" stroke-width="2"/><g transform="translate(${x} ${y + 6}) scale(.45)">${palm(0, 0, 40, 6)}</g>`;
+  const oasis = (x, y) => `<circle cx="${x}" cy="${y}" r="17" fill="#8fb27d"/><circle cx="${x}" cy="${y}" r="17" fill="none" stroke="#6f9463" stroke-width="2"/><g transform="translate(${x} ${y + 6}) scale(.45)">${palm(0, 0, 40, 6, PALM)}</g>`;
   const route = 'stroke="#a28056" stroke-width="3.5" stroke-dasharray="3 11" stroke-linecap="round" fill="none"';
   return `<svg viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Een kaart van de Taklamakan als zandkleurige ovaal in het midden. Twee stippellijnen lopen eromheen: de noordtak en de zuidtak van de Zijderoute. Langs beide routes liggen groene oases met palmen, namelijk Kashgar, Kuqa, Khotan en Dunhuang, en op elke route loopt een kameel. Boven en onder staan bergtoppen">
   ${backdrop('#e6e4cf', '#f3efdc')}
@@ -164,7 +164,7 @@ function gift() {
   <g transform="translate(360 150)"><path d="M-150 -26H150L128 0L150 26H-150L-128 0Z" fill="${C.rust}"/><path d="M-150 -26H-170L-150 0L-170 26H-150Z" fill="#a8473c" opacity=".6"/>${label(0, 9, 'VOOR ALEX', 26, '#fbf6e6')}</g>
   <path d="M-20 520Q140 440 300 500T720 480V650H-20Z" fill="${SAND_LIGHT}"/><path d="M-20 580Q200 520 400 580T740 560V650H-20Z" fill="${SAND}"/>
   <ellipse cx="520" cy="560" rx="80" ry="16" fill="#9cc4b8"/><ellipse cx="520" cy="558" rx="64" ry="11" fill="#b9d8cc"/>
-  ${palm(580, 552, 120, 14)}${palm(470, 548, 90, -10)}${tuft(440, 560, '#6f9463')}${tuft(610, 562, '#6f9463')}
+  ${palm(580, 552, 120, 14, PALM)}${palm(470, 548, 90, -10, PALM)}${tuft(440, 560, '#6f9463')}${tuft(610, 562, '#6f9463')}
   <g class="m-float"><g transform="translate(260 540) scale(2)">${camel()}</g></g>
   <g class="m-float">${heart(130, 300, .6, '#c98f9d')}${heart(610, 310, .45, C.rust)}${heart(180, 400, .35, C.rust)}${heart(560, 250, .4, '#c98f9d')}</g>
   ${sparkle(120, 220, .9, -1)}${sparkle(610, 200, .8, -2.4)}${sparkle(330, 250, .6, -.5)}

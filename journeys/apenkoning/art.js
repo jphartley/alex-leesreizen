@@ -1,6 +1,6 @@
 // De reis van de apenkoning artwork: original SVG illustrations, all local, with no image services.
 // Every id is prefixed with the journey slug so several journeys can share a page.
-import { C, SKINS, backdrop, label, sparkle, heart, cloud, treeline, tuft, armPath } from '../../art-kit.js';
+import { C, SKINS, backdrop, label, sparkle, heart, cloud, treeline, tuft, armPath, palm } from '../../art-kit.js';
 
 const slug = 'apenkoning';
 const GOLD_FUR = '#d8a35c', GOLD_FACE = '#f1d6a8', BROWN_FUR = '#8a6244', BROWN_FACE = '#e7c39a';
@@ -50,8 +50,6 @@ function dragonBall(x, y, n, d) {
   return `<g class="m-float" style="--d:${d}s"><g transform="translate(${x} ${y})"><circle r="22" fill="#e9a050"/><path d="M-14 -12Q-8 -20 2 -20" stroke="#f6d49a" stroke-width="3" fill="none" stroke-linecap="round"/>${pips.map(([px, py]) => `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.8" fill="${C.rust}"/>`).join('')}</g></g>`;
 }
 
-// A palm tree standing on (x, y), h tall, leaning lean pixels.
-const palm = (x, y, h, lean = 0, k = 1) => `<g transform="translate(${x} ${y})"><g class="palm"><path d="M0 0Q${lean} ${-h / 2} ${lean * 1.6} ${-h}" stroke="#7a5f3e" stroke-width="${5 * k}" fill="none" stroke-linecap="round"/><g transform="translate(${lean * 1.6} ${-h}) scale(${k})">${[-40, -10, 20].map(a => `<path transform="rotate(${a})" d="M0 0Q18 -26 46 -14Q22 -10 0 0Z" fill="#4f7766"/><path transform="scale(-1 1) rotate(${a})" d="M0 0Q18 -26 46 -14Q22 -10 0 0Z" fill="#5f8a5c"/>`).join('')}</g></g></g>`;
 
 function leap(id) {
   const p = `${slug}-${id}`;
@@ -63,7 +61,7 @@ function leap(id) {
   <g transform="translate(520 250)"><circle class="sun-glow" r="150" fill="#f7d68a" opacity=".35"/><g class="sun-rays">${rays}</g><circle r="94" fill="#f0b45a"/><circle r="76" fill="#f6cc7a"/></g>
   ${cloud(130, 150, 1.5)}${cloud(620, 96, 1)}${cloud(80, 340, 1.1)}${cloud(330, 70, .8)}
   <g class="birds" stroke="#7a6a52" fill="none" stroke-width="2"><path class="bird" d="m400 420 9-5 9 5"/><path class="bird" d="m430 436 7-4 7 4"/></g>
-  <g class="layer">${fort}<path d="M430 510Q500 462 556 486Q604 456 676 480Q720 486 760 510V520H430Z" fill="#6f8f66"/>${palm(470, 500, 44, 6, .8)}${palm(668, 484, 56, -8, .9)}${palm(704, 488, 40, 4, .75)}</g>
+  <g class="layer">${fort}<path d="M430 510Q500 462 556 486Q604 456 676 480Q720 486 760 510V520H430Z" fill="#6f8f66"/>${palm(470, 500, 44, 6, { k: .8 })}${palm(668, 484, 56, -8, { k: .9 })}${palm(704, 488, 40, 4, { k: .75 })}</g>
   <path fill="url(#${p}-sea)" d="M0 500H720V760H0Z"/>
   <g opacity=".75" fill="#f6dc9a"><ellipse class="glitter" cx="520" cy="522" rx="74" ry="5"/><ellipse class="glitter" cx="520" cy="548" rx="54" ry="5"/><ellipse class="glitter" cx="520" cy="578" rx="40" ry="4"/><ellipse class="glitter" cx="520" cy="612" rx="26" ry="4"/></g>
   <g class="waves" stroke="#d7e4d2" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"><path d="M330 540q20-8 40 0t40 0M600 560q20-8 40 0t40 0M360 640q20-8 40 0t40 0t40 0M590 690q20-8 40 0t40 0"/></g>

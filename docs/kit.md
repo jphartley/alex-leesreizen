@@ -16,17 +16,14 @@ The kit is reviewed after every third new journey, with `/kit-review` (`.agents/
 
 Once a review is due, every new journey ends with a reminder to run it, until a review has been done. Skipping is fine: the reminder simply comes back after the next journey.
 
-**Last review:** journey 26. **Next review due:** journey 29.
+**Last review:** journey 29. **Next review due:** journey 32.
 
 ## Log
 
 At the end of each new journey, add one line: which kit pieces it used, what it had to draw itself that felt shareable, and any friction. Write "nothing to note" if so.
 
-- 27 `rishikesh`: used `C`, `SKINS`, `frame`, `cloud`, `sparkle`, `heart`, `tuft`, `flower`, `hintBar` and `setupGame`; no figures (none fit). Drew its own Beatles (seated, with their instruments), monkey, peacock with a fan, marigold garland, temple tower, suspension bridge, river, seated and yoga people. Shareable maybe: the monkey, the peacock and the garland. Friction: nothing to note; `frame` and `SKINS` fitted as they were.
-- 28 `apenkoning`: used `C`, `SKINS`, `backdrop`, `label`, `sparkle`, `heart`, `cloud`, `tuft` and `armPath`; no figures (none fit). Drew its own `monkey()` (side view, with Hanuman and Sun Wukong dressings, three leg poses), the pilgrim monk, a boy with a tail and a girl with a radar, dragon balls and palms. Shareable maybe: the monkey and the palm. Friction: `frame` not needed (chapters use `backdrop` directly, like `grondwet`).
-- 29 `taklamakan`: used `C`, `SKINS`, `backdrop`, `label`, `sparkle`, `heart`, `cloud` and `tuft`; no figures (none fit). Drew its own camel (side view, with blanket and pack), explorer with a pith helmet, dead poplar, green shrub and palm, dune ripples, the Silk Road map and the green-belt ring map. Shareable maybe: the camel and the palm (a palm is now in `apenkoning` and `taklamakan`). Friction: nothing to note; `backdrop` fitted as it was.
-
 ## Past reviews
 
 - After 23: created `art-kit.js`, `game.js` and `npm run play` from the code journeys 20–23 had in common.
 - After 26 (journeys 24–26): no kit piece was worked around, and no kit figure was used where the story didn't call for it. Added `frame` and `SKINS` to `art-kit.js` (from 8 journeys' chapter wrappers and the constitution and Magic Bus skin tones), a warning in `npm run check` for SVG classes that `styles.css` also styles, and a note on setting GSAP transform origins up front in the journey-game skill. Left alone: a shared plain person, palms and the Dutch flag (they differ on purpose per story, or appear only twice).
+- After 29 (journeys 27–29): no kit piece was worked around, and no kit figure was used where the story didn't call for it. Added `palm` to `art-kit.js` (from `apenkoning` and `taklamakan`, which had near-identical copies); `apenkoning` and `taklamakan` now use it, while `anton-de-kom` and `keti-koti` keep their own thicker-trunked palms. Left alone: the camel, explorer, dead poplar, shrub and dune ripples (one journey each), the two different monkeys (`rishikesh`, `apenkoning`), and the older journeys' own copies of `sparkle`, `label`, `heart` and `cloud`.
