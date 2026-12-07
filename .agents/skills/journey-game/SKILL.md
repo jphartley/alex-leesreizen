@@ -26,6 +26,7 @@ Some journeys turn their hero scene into a small game, playable on the desktop j
   | `sanskriet` | a Duolingo-style lesson: pick each new letter from three cards, then spell a word in order | arrows, space, click |
   | `magic-bus` | topography: drive the bus across an unlabelled map and stop it in the country on the sign | space |
   | `rishikesh` | who's who: four characters introduce themselves and swap places; press when the monkey sits above the one the hint names | space |
+| `uit-afrika` | land bridge: a group walks across a world map; press when the ice-age sea has dropped so it can cross the Bering Strait, three times with a faster tide | space |
 
 - **Ambient demo.** When not in focus, the scene runs a short demo of the game now and then (a throw and a return, a tug at the sword), so it moves on phones and in the card too. It never needs input.
 - All visible text is Dutch. The characters are original, not copied from games or films (the made-up adventurer from the Zelda journeys is fine to reuse).

@@ -22,6 +22,8 @@ Once a review is due, every new journey ends with a reminder to run it, until a 
 
 At the end of each new journey, add one line: which kit pieces it used, what it had to draw itself that felt shareable, and any friction. Write "nothing to note" if so.
 
+- Journey 30 (`uit-afrika`): used `C`, `SKINS`, `frame`, `backdrop`, `label`, `sparkle`, `heart`, `tuft`, `cloud`, `treeline` and `burst`, and `walkTo`/`burstAt`/`setupGame` from `game.js`; no kit figure fitted. Drew its own early-human `person()` (side view, with spear, pack, a heavy neanderthal variant), a mammoth, a campfire, acacia and spruce, and a lon/lat world map cut in the Atlantic (the Magic Bus map is a separate regional map). The person, mammoth and campfire may be shareable if another prehistory journey appears. Friction: none.
+
 ## Past reviews
 
 - After 23: created `art-kit.js`, `game.js` and `npm run play` from the code journeys 20–23 had in common.
