@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { journeys, visibleJourneys } from '../journeys/index.js';
 import { migrateV1 } from '../store.js';
 import { checkQuizRules } from './lib/quiz-rules.mjs';
+import { glossaryDensityWarnings } from './lib/glossary-rules.mjs';
 
 const errors = [], warnings = [];
 const fail = (where, message) => errors.push(`${where}: ${message}`);
@@ -14,6 +15,13 @@ const parseText = markdown => {
   return { title: blocks.find(b => b.startsWith('# ')), paragraphs: blocks.filter(b => !b.startsWith('#')) };
 };
 const containsWord = (text, word) => new RegExp(`(?<![\\p{L}\\p{N}])${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u').test(text);
+
+// Journeys published before the 6–8-words-per-paragraph glossary rule keep the old 5–10 total.
+// Slugs never change, so this list is stable; every journey not listed gets the new rule.
+const LEGACY_GLOSSARY = new Set(['taiwan', 'smaken-verleden', 'hongkong', 'tempels', 'pizza', 'a350', 'website', 'kowloon',
+  'kowloon-opus5-5-xhigh', 'shooters', 'manga', 'keti-koti', 'mangawereld', 'halloween', 'godenwereld', 'pokemon-knuffels',
+  'pokemon-mythes', 'ocarina', 'anton-de-kom', 'aletta-jacobs', 'zelda-3d', 'nozems', 'zelda-mythen', 'zelda-tijdlijn',
+  'sanskriet', 'grondwet', 'magic-bus', 'rishikesh', 'apenkoning', 'taklamakan', 'uit-afrika', 'koffie']);
 
 // Visible journey numbers and home headings must agree, with no gaps after archiving.
 visibleJourneys.forEach((j, i) => {
@@ -61,7 +69,8 @@ for (const j of journeys) {
   if (paragraphs.length !== chapters.length) fail(at, `text.md has ${paragraphs.length} paragraphs for ${chapters.length} chapters`);
 
   const words = Object.keys(j.dictionary ?? {});
-  if (words.length < 5 || words.length > 10) warn(at, `glossary has ${words.length} words (aim for 5–10)`);
+  if (LEGACY_GLOSSARY.has(j.slug)) { if (words.length < 5 || words.length > 10) warn(at, `glossary has ${words.length} words (aim for 5–10)`); }
+  else glossaryDensityWarnings(paragraphs, words).forEach(w => warn(at, w));
   for (const word of words) {
     if (!isText(j.dictionary[word])) fail(at, `glossary word "${word}" has no definition`);
     if (!containsWord(paragraphs.join('\n'), word)) fail(at, `glossary word "${word}" does not appear in the text exactly`);

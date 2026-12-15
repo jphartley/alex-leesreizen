@@ -1,14 +1,16 @@
-// Checks a /write-text draft before it goes to Jeremy or into /new-journey. Run: npm run check:draft -- <slug> [--words=450] [--open=2] [--text] [--budget=90,90,100,90,80]
-// --budget warns when a paragraph is more than 15% over its planned word budget.
+// Checks a /write-text draft before it goes to Jeremy or into /new-journey. Run: npm run check:draft -- <slug> [--words=450] [--open=2] [--text]
+// Length is a soft guide: outside the band (400–520 for 450) is a warning, never an error. Readable text comes first.
 // --text checks only the title, paragraphs and word count (use it right after writing the text, before the questions).
+// A "## Woordenlijst" section ("- woord: definitie") is checked for exact matches and 6–8 words per paragraph.
 // It uses the same multiple-choice rules as `npm run check` (scripts/lib/quiz-rules.mjs).
 import { readFile } from 'node:fs/promises';
 import { checkQuizRules } from './lib/quiz-rules.mjs';
+import { glossaryByParagraph, glossaryDensityWarnings } from './lib/glossary-rules.mjs';
 
 const slug = process.argv.slice(2).find(a => !a.startsWith('--'));
 const flag = (name, fallback) => Number(process.argv.find(a => a.startsWith(`--${name}=`))?.split('=')[1]) || fallback;
 const targetWords = flag('words', 450), targetOpen = flag('open', 2);
-if (!slug) { console.log('Usage: npm run check:draft -- <slug> [--words=450] [--open=2] [--text] [--budget=90,90,100,90,80]'); process.exit(1); }
+if (!slug) { console.log('Usage: npm run check:draft -- <slug> [--words=450] [--open=2] [--text]'); process.exit(1); }
 
 const errors = [], warnings = [];
 const fail = m => errors.push(m), warn = m => warnings.push(m);
@@ -29,11 +31,8 @@ if (!title) fail('missing "# Titel: Ondertitel" line');
 else if (!/^# .+: .+/.test(title)) warn('title is not in the form "Titel: Ondertitel"');
 if (paragraphs.length < 3 || paragraphs.length > 6) fail(`needs 3–6 paragraphs, has ${paragraphs.length}`);
 const perParagraph = paragraphs.map(words), total = perParagraph.reduce((a, b) => a + b, 0);
-const low = Math.round(targetWords * 0.9), high = Math.round(targetWords * 1.1);
-if (total < low || total > high) fail(`${total} words; target ${targetWords} (${low}–${high})`);
-const budget = (process.argv.find(a => a.startsWith('--budget='))?.split('=')[1] ?? '').split(',').map(Number).filter(Boolean);
-if (budget.length && budget.length !== paragraphs.length) warn(`--budget lists ${budget.length} values for ${paragraphs.length} paragraphs`);
-else budget.forEach((b, i) => { if (perParagraph[i] > b * 1.15) warn(`paragraph ${i + 1} has ${perParagraph[i]} words; its budget is ${b} (trim to ${Math.round(b * 1.15)} or less)`); });
+const low = Math.round(targetWords * 0.888), high = Math.round(targetWords * 1.155);
+if (total < low || total > high) warn(`${total} words; the soft guide for ${targetWords} is ${low}–${high} (fine to stay outside it if the text reads better)`);
 perParagraph.forEach((n, i) => {
   if (n > 150) fail(`paragraph ${i + 1} has ${n} words (max about 150)`);
   if (n < 40) warn(`paragraph ${i + 1} has only ${n} words`);
@@ -92,9 +91,22 @@ if (questions.length && questions.every(q => q.options.every(Boolean) && q.answe
   rules.errors.forEach(fail);
   rules.warnings.forEach(w => warn(w.replace('chapter', 'paragraph')));
 }
+// Glossary: "- woord: definitie" lines, each word exactly as in the text.
+const glossaryText = section('Woordenlijst');
+const glossary = (glossaryText ?? '').split('\n').map(l => l.trim()).filter(l => l.startsWith('- ')).map(l => {
+  const at = l.indexOf(':');
+  return at < 0 ? { word: l.slice(2).trim(), definition: '' } : { word: l.slice(2, at).trim(), definition: l.slice(at + 1).trim() };
+});
+if (glossaryText === null) warn('missing "## Woordenlijst" section');
+else if (!glossary.length) warn('"## Woordenlijst" has no "- woord: definitie" lines');
+glossary.forEach(({ word, definition }) => { if (!definition) fail(`glossary word "${word}" has no definition`); });
+const glossaryWords = glossary.map(g => g.word).filter(Boolean);
+if (new Set(glossaryWords).size !== glossaryWords.length) fail('glossary lists a word twice');
+glossaryByParagraph(paragraphs, glossaryWords).missing.forEach(w => fail(`glossary word "${w}" does not appear in the text exactly`));
+if (glossaryWords.length) glossaryDensityWarnings(paragraphs, glossaryWords).forEach(warn);
 if (section('Bronnen en controle') === null) warn('missing "## Bronnen en controle" section');
 
-console.log(`${slug}: ${total} words in ${paragraphs.length} paragraphs (${perParagraph.join(' + ')}), ${open.length} open and ${questions.length} multiple-choice questions.`);
+console.log(`${slug}: ${total} words in ${paragraphs.length} paragraphs (${perParagraph.join(' + ')}), ${open.length} open and ${questions.length} multiple-choice questions, ${glossaryWords.length} glossary words.`);
 for (const w of warnings) console.log(`warning  ${w}`);
 for (const e of errors) console.log(`error    ${e}`);
 console.log(errors.length ? `${errors.length} error(s).` : `Draft OK${warnings.length ? ` with ${warnings.length} warning(s)` : ''}.`);

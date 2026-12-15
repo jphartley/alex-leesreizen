@@ -15,11 +15,16 @@ let currentChapter = 0, questionIndex = 0, showingModel = false, readback = fals
 const escape = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Glossary words are matched in one pass with Unicode-aware boundaries, so words with accents work
-// and a later word can never match inside an earlier word's button.
-function inline(text, dictionary) {
+// and a later word can never match inside an earlier word's button. Words are matched in their escaped
+// form (so "soefi's" works), and `seen` keeps a word to its first appearance in one paragraph.
+function inline(text, dictionary, seen = new Set()) {
   let result = escape(text).replace(/\*([^*]+)\*/g, '<em>$1</em>');
   const words = dictionary ? Object.keys(dictionary) : [];
-  if (words.length) result = result.replace(new RegExp(`(?<![\\p{L}\\p{N}])(${words.map(escapeRegExp).join('|')})(?![\\p{L}\\p{N}])`, 'gu'), word => `<button class="vocab" data-word="${word}" aria-label="Wat betekent ${word}?">${word}</button>`);
+  if (words.length) result = result.replace(new RegExp(`(?<![\\p{L}\\p{N}])(${words.map(w => escapeRegExp(escape(w))).join('|')})(?![\\p{L}\\p{N}])`, 'gu'), word => {
+    if (seen.has(word)) return word;
+    seen.add(word);
+    return `<button class="vocab" data-word="${word}" aria-label="Wat betekent ${word}?">${word}</button>`;
+  });
   return result;
 }
 const mcCount = () => journey.questions.length;
@@ -51,12 +56,12 @@ function resetAnswers(){
 
 // A chapter's text is one paragraph; lines starting with "- " become bullet points.
 function prose(text,dictionary){
- const parts=[];
+ const parts=[],seen=new Set();
  for(const line of text.split('\n')){
   const item=line.startsWith('- '),last=parts.at(-1),content=item?line.slice(2):line;
   if(last?.item===item)last.lines.push(content);else parts.push({item,lines:[content]});
  }
- return parts.map(p=>p.item?`<ul>${p.lines.map(l=>`<li>${inline(l,dictionary)}</li>`).join('')}</ul>`:`<p>${inline(p.lines.join('\n'),dictionary)}</p>`).join('');
+ return parts.map(p=>p.item?`<ul>${p.lines.map(l=>`<li>${inline(l,dictionary,seen)}</li>`).join('')}</ul>`:`<p>${inline(p.lines.join('\n'),dictionary,seen)}</p>`).join('');
 }
 // The text file is "# Title" followed by one paragraph per chapter, separated by blank lines.
 function parseText(markdown){
