@@ -25,6 +25,7 @@ At the end of each new journey, add one line: which kit pieces it used, what it 
 - Journey 30 (`uit-afrika`): used `C`, `SKINS`, `frame`, `backdrop`, `label`, `sparkle`, `heart`, `tuft`, `cloud`, `treeline` and `burst`, and `walkTo`/`burstAt`/`setupGame` from `game.js`; no kit figure fitted. Drew its own early-human `person()` (side view, with spear, pack, a heavy neanderthal variant), a mammoth, a campfire, acacia and spruce, and a lon/lat world map cut in the Atlantic (the Magic Bus map is a separate regional map). The person, mammoth and campfire may be shareable if another prehistory journey appears. Friction: none.
 
 - Journey 31 (`koffie`): used the palette, frame, backdrop, clouds, grass, heart, hint bar and shared game controls. Drew a goat, a coffee branch and a cup with a saucer. The cup could suit a future café scene. No friction.
+- Journey 32 (`ruiters`): used the palette, skin tones, frame, label, sparkle, heart, grass, clouds, burst, hint bar, `setupGame()` and `burstAt()`. Drew a side-view horse with separately swinging legs (and a grazing pose), a horse archer with a riding and a turned shooting pose, a straw target, an arrow, a camel and a ger. The horse is the most reusable piece. No friction.
 
 ## Past reviews
 
