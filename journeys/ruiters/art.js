@@ -6,7 +6,7 @@
 // separate groups (.rt-leg) that motion.js swings around their hips. The rider has two poses: riding
 // (.rt-ride, reins in hand) and the Parthian shot (.rt-shoot, turned in the saddle with the bow drawn
 // backwards). The positions motion.js needs are exported.
-import { C, SKINS, frame, label, sparkle, heart, tuft, cloud, burst } from '../../art-kit.js';
+import { C, SKINS, frame, label, sparkle, heart, tuft, cloud, burst, strip as kitStrip } from '../../art-kit.js';
 import { hintBar } from '../../game.js';
 
 export const startHint = 'Klik op de steppe en rijd mee als boogschutter';
@@ -80,7 +80,7 @@ function target(stuck = false) {
 const flyingArrow = () => `<path d="M2 0H40" stroke="${RIDER.bow}" stroke-width="2.4"/><path d="M0 0l9 -4.5v9Z" fill="${C.stoneDark}"/><path d="M34 0l6 -6h6l-4 6 4 6h-6Z" fill="${C.cream}"/>`;
 
 // A two-copy strip so a layer can scroll by up to 720 units without a gap.
-const strip = (cls, inner) => `<g class="rt-layer"><g class="${cls}">${inner}<g transform="translate(720 0)">${inner}</g></g></g>`;
+const strip = (cls, inner) => `<g class="rt-layer">${kitStrip(cls, inner)}</g>`;
 const tufts = (xs, y, fill) => xs.map(x => tuft(x, y, fill, '')).join('');
 
 // ---- Hero: the steppe and the horse archer --------------------------------------------------------------
@@ -111,7 +111,7 @@ export function hero() {
   ${strip('rt-fore', `<path d="M0 716Q90 702 180 712Q300 726 420 708Q560 694 720 716V760H0Z" fill="#7f9b5f"/>${tufts([60, 300, 520], 722, '#6f8c55')}`)}
   ${burst(10, 12, 36)}
   <rect class="rt-veil" width="720" height="760" fill="#f7f5ed" opacity="0"/>
-  ${hintBar(startHint, { y: 624 })}</svg>`;
+  ${hintBar(startHint)}</svg>`;
 }
 export const card = hero;
 

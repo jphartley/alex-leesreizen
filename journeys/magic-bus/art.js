@@ -269,7 +269,7 @@ function hero(id) {
     <rect x="32" y="462" width="656" height="242" rx="18" fill="none" stroke="#cdbb93" stroke-width="2"/>
   </g>
   <rect class="veil" width="720" height="760" fill="#efe6cf" opacity="0"/>
-  ${hintBar('Klik op de kaart en rijd met de Magic Bus naar India')}
+  ${hintBar('Klik op de kaart en rijd met de Magic Bus naar India', { y: 662 })}
 </svg>`;
 }
 

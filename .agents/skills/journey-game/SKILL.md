@@ -37,7 +37,7 @@ Some journeys turn their hero scene into a small game, playable on the desktop j
 - Design the game's look from the story first (see `docs/kit.md`); take figures from `../../art-kit.js` only where they fit: `adventurer({ sword: true })` gives the `.swing` arm (turn it around `SHOULDERS[1]`), `adventurer({ hands })` arms that `armPath()` can bend, plus `princess`, `fairy`, `desertKing` (`.gan-arm` turns around `KING_SHOULDER`), `boar`, `swordUp`/`swordDown` and `burst()`. Classes starting with `c-` let you recolour them.
 - Draw every moving actor on its own origin (feet or centre) inside a `<g class="…">` without other transforms, so `motion.js` can set `transform` each tick. Export the positions `motion.js` needs (spots, pivots, scale) as constants.
 - Put reward elements (arch, burst, shards) in the SVG from the start with `opacity="0"`. If GSAP will move an element that has a `transform` attribute, wrap it in a `<g>` first.
-- End the SVG with a veil if you need a fade, then `${hintBar('…start hint…')}` from `../../game.js` (`import { hintBar } from '../../game.js';`). Keep the hint under about 70 characters. Move the bar with `{ x, y, width }` if the scene needs it.
+- End the SVG with a veil if you need a fade, then `${hintBar('…start hint…')}` from `../../game.js` (`import { hintBar } from '../../game.js';`). Keep the hint under about 70 characters. Its default spot (y 624) stays clear of the caption the journey home lays over the bottom of the hero; keep figures out of that band, or move the bar with `{ x, y, width }` if the scene needs it.
 - The card and chapter 1 use the same hero, so the still picture must work without the game.
 
 ## 3. `motion.js`
@@ -69,7 +69,7 @@ export function animate({ gsap, q, random, alive, svg, container }) {
 
 `setupGame()` handles the desktop check, focus, blur, Escape, clicks, keys (only while the SVG has focus), the hint bar, the aria-label, Web Audio (silent until a key press or click) and its own clean-up. Don't rebuild any of that.
 
-- **Helpers from `game.js`:** `walkTo(gsap, actor, x, { face })` walks an actor object with a little bounce; `burstAt(gsap, burstEl, x, y, size)` flashes a `burst()`.
+- **Helpers from `game.js`:** `walkTo(gsap, actor, x, { face })` walks an actor object with a little bounce; `burstAt(gsap, burstEl, x, y, size)` flashes a `burst()`; `scrollLayer(el, distance, k)` scrolls a side-scrolling layer drawn with `strip()` from `art-kit.js`.
 - **Actors as plain objects.** Keep each actor's state in a plain object (`{ x, y, face, hop }`), tween those with GSAP, and draw them in one `gsap.ticker` callback by setting attributes. Skip the tick when quiet mode (`body.calm`) is on.
 - **Transform origins up front.** Set a GSAP `transformOrigin` once with `gsap.set()` before animating, never only inside a tween: on SVG a new origin in a tween leaves the element shifted afterwards (smoothOrigin). And don't let GSAP and your ticker both write the same element's `transform`: animate an inner `<g>` instead.
 - **A small state machine.** A `state.mode` string (`idle`, `demo`, `pause`, `play`, `win`, …), with `state.run` holding the pending timeline or `delayedCall` so `idle()` can kill it. Check `alive()` at the start of every callback.

@@ -10,7 +10,7 @@
 // way to lose. Keys, focus, the hint bar and sound come from the shared /game.js. Nothing is stored.
 //
 // The horse, the targets and the arrow are plain objects drawn each tick by setting attributes.
-import { setupGame, burstAt } from '../../game.js';
+import { setupGame, burstAt, scrollLayer } from '../../game.js';
 import { RX, GROUND, TARGET_Y, NOCK, HIPS, startHint } from './art.js';
 
 const SPEEDS = [170, 200, 230];        // ground speed per round, in units per second
@@ -65,7 +65,7 @@ export function animate({ gsap, q, random, alive, svg, container }) {
 
   // ---- Drawing ----
   const render = () => {
-    layers.forEach(({ el, k }) => el?.setAttribute('transform', `translate(${(-((ride.d * k) % 720)).toFixed(1)} 0)`));
+    layers.forEach(({ el, k }) => scrollLayer(el, ride.d, k));
     const bob = -4 * Math.abs(Math.sin(ride.phase)) + ride.hop;
     body.setAttribute('transform', `translate(0 ${bob.toFixed(1)}) rotate(${(ride.hop * .9).toFixed(1)})`);
     legs.forEach(({ el, i }) => {

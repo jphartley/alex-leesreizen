@@ -92,7 +92,7 @@ function field(id) {
   ${burst()}
   ${tuft(60, 704)}${tuft(104, 728)}${tuft(650, 700)}${tuft(608, 730)}${flower(470, 706)}${flower(500, 690, '#f2d79a')}${flower(40, 670)}
   <rect class="veil" width="720" height="760" fill="#2f3b33" opacity="0"/>
-  ${hintBar('Klik op Hyrule en help Link om Zelda te bevrijden')}
+  ${hintBar('Klik op Hyrule en help Link om Zelda te bevrijden', { y: 662 })}
 </svg>`;
 }
 

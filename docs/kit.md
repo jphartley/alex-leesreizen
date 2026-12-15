@@ -16,19 +16,15 @@ The kit is reviewed after every third new journey, with `/kit-review` (`.agents/
 
 Once a review is due, every new journey ends with a reminder to run it, until a review has been done. Skipping is fine: the reminder simply comes back after the next journey.
 
-**Last review:** journey 29. **Next review due:** journey 32.
+**Last review:** journey 32. **Next review due:** journey 35.
 
 ## Log
 
 At the end of each new journey, add one line: which kit pieces it used, what it had to draw itself that felt shareable, and any friction. Write "nothing to note" if so.
-
-- Journey 30 (`uit-afrika`): used `C`, `SKINS`, `frame`, `backdrop`, `label`, `sparkle`, `heart`, `tuft`, `cloud`, `treeline` and `burst`, and `walkTo`/`burstAt`/`setupGame` from `game.js`; no kit figure fitted. Drew its own early-human `person()` (side view, with spear, pack, a heavy neanderthal variant), a mammoth, a campfire, acacia and spruce, and a lon/lat world map cut in the Atlantic (the Magic Bus map is a separate regional map). The person, mammoth and campfire may be shareable if another prehistory journey appears. Friction: none.
-
-- Journey 31 (`koffie`): used the palette, frame, backdrop, clouds, grass, heart, hint bar and shared game controls. Drew a goat, a coffee branch and a cup with a saucer. The cup could suit a future café scene. No friction.
-- Journey 32 (`ruiters`): used the palette, skin tones, frame, label, sparkle, heart, grass, clouds, burst, hint bar, `setupGame()` and `burstAt()`. Drew a side-view horse with separately swinging legs (and a grazing pose), a horse archer with a riding and a turned shooting pose, a straw target, an arrow, a camel and a ger. The horse is the most reusable piece. No friction.
 
 ## Past reviews
 
 - After 23: created `art-kit.js`, `game.js` and `npm run play` from the code journeys 20–23 had in common.
 - After 26 (journeys 24–26): no kit piece was worked around, and no kit figure was used where the story didn't call for it. Added `frame` and `SKINS` to `art-kit.js` (from 8 journeys' chapter wrappers and the constitution and Magic Bus skin tones), a warning in `npm run check` for SVG classes that `styles.css` also styles, and a note on setting GSAP transform origins up front in the journey-game skill. Left alone: a shared plain person, palms and the Dutch flag (they differ on purpose per story, or appear only twice).
 - After 29 (journeys 27–29): no kit piece was worked around, and no kit figure was used where the story didn't call for it. Added `palm` to `art-kit.js` (from `apenkoning` and `taklamakan`, which had near-identical copies); `apenkoning` and `taklamakan` now use it, while `anton-de-kom` and `keti-koti` keep their own thicker-trunked palms. Left alone: the camel, explorer, dead poplar, shrub and dune ripples (one journey each), the two different monkeys (`rishikesh`, `apenkoning`), and the older journeys' own copies of `sparkle`, `label`, `heart` and `cloud`.
+- After 32 (journeys 30–32): no kit piece was worked around, and no kit figure was used where the story didn't call for it. `hintBar()` now defaults to y 624, because 662 sat under the hero caption on the journey home; the five games drawn around 662 (`zelda-tijdlijn`, `sanskriet`, `magic-bus`, `rishikesh`, `uit-afrika`) pass it explicitly, since 624 would cover their figures. Added `strip()` to `art-kit.js` and `scrollLayer()` to `game.js` for side-scrolling backgrounds (from `magic-bus`, `uit-afrika` and `ruiters`; only `ruiters` uses them, the other two keep their own code). Left alone: the horse (`ruiters`, and a static one in `zelda-mythen`), the camel (`taklamakan`, `ruiters`, different styles), and the goat, cup, ger, target and arrow (one journey each).

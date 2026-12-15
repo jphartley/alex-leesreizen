@@ -31,6 +31,9 @@ export const sparkle = (x, y, s, d = 0, fill = '#a28056') => `<path class="m-twi
 export const HEART = 'M0 -6c-6-12-24-11-24 4c0 12 15 21 24 29c9-8 24-17 24-29c0-15-18-16-24-4Z';
 export const heart = (x, y, s, fill) => `<path transform="translate(${x} ${y}) scale(${s})" d="${HEART}" fill="${fill}"/>`;
 // A grass tuft standing on (x, y). The default class 'tuft' is for GSAP; use 'm-sway' in chapter art.
+// A layer for side-scrolling backgrounds: its content twice, 720 apart, so game.js scrollLayer() can shift
+// it by up to 720 without a gap. Draw content that starts and ends at the same height.
+export const strip = (cls, inner) => `<g class="${cls}">${inner}<g transform="translate(720 0)">${inner}</g></g>`;
 export const tuft = (x, y, fill = '#6f9a78', cls = 'tuft') => `<path class="${cls}" d="M${x - 10} ${y}l4-22 5 16 4-24 5 22 5-14 2 22Z" fill="${fill}"/>`;
 // A small flower standing on (x, y).
 export const flower = (x, y, fill = C.cream) => `<g transform="translate(${x} ${y})"><path d="M0 0v-12" stroke="${C.moss}" stroke-width="2"/><circle cy="-14" r="4.5" fill="${fill}"/><circle cy="-14" r="1.8" fill="${C.yellow}"/></g>`;

@@ -208,7 +208,7 @@ function hero(id) {
     <g class="burst-holder">${burst(10, 14, 40)}</g>
   </g>
   <rect class="veil" width="720" height="760" fill="#f7f5ed" opacity="0"/>
-  ${hintBar('Klik op de kaart en wandel mee uit Afrika')}
+  ${hintBar('Klik op de kaart en wandel mee uit Afrika', { y: 662 })}
   </svg>`;
 }
 

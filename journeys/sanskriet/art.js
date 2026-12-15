@@ -82,7 +82,7 @@ function pond(id) {
   ${LETTERS.map((_, k) => tile(k, HANG[k])).join('')}
   ${burst(12, 16, 46)}
   <g class="prog" opacity="0">${PROG.map(({ x, y }, k) => `<g transform="translate(${x} ${y})"><rect x="-40" y="-15" width="80" height="30" rx="15" fill="${C.paper}" opacity=".92"/><rect class="seg-fill" x="-40" y="-15" width="80" height="30" rx="15" fill="${C.sage}" opacity="0"/>${k < 3 ? deva(0, 8, 21, LETTERS[k].glyph, C.cream, ' class="seg-glyph" opacity="0"') : `<g class="seg-lotus" opacity="0" transform="translate(0 9) scale(.28)">${openLotus()}</g>`}</g>`).join('')}</g>
-  ${hintBar('Klik op de waslijn en leer drie Devanagari-letters')}
+  ${hintBar('Klik op de waslijn en leer drie Devanagari-letters', { y: 662 })}
   </svg>`;
 }
 

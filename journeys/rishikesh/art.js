@@ -160,7 +160,7 @@ function terrace(id) {
   <g class="monkey" transform="translate(${SEATS[0]} ${WALL_Y}) scale(1.1 1.1)">${monkey()}</g>
   <g class="petals">${Array.from({ length: 12 }, (_, i) => `<g transform="translate(${60 + i * 54} ${380 + (i % 3) * 30})"><circle class="petal" r="${4 + (i % 2)}" fill="${MARIGOLD[i % 2]}" opacity="0"/></g>`).join('')}</g>
   <rect class="veil" width="720" height="760" fill="#f5ecd5" opacity="0"/>
-  ${hintBar('Klik op het terras en leer The Beatles kennen')}
+  ${hintBar('Klik op het terras en leer The Beatles kennen', { y: 662 })}
 </svg>`;
 }
 

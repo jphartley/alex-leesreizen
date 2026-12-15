@@ -13,8 +13,10 @@
 const DESKTOP = '(hover: hover) and (pointer: fine) and (min-width: 741px)';
 const SPACE = new Set([' ', 'Spacebar']);
 
-// The hint pill under the scene. Put it last in the SVG so nothing covers it.
-export function hintBar(text, { x = 96, y = 662, width = 528, fill = '#284f3d' } = {}) {
+// The hint pill under the scene. Put it last in the SVG so nothing covers it. The default y (624) keeps it
+// clear of the caption the journey home lays over the bottom of the hero; move it if it covers a figure.
+// (Games drawn before this default pass y: 662, where their scenes were designed around the pill.)
+export function hintBar(text, { x = 96, y = 624, width = 528, fill = '#284f3d' } = {}) {
   return `<g class="game-hint" opacity="0"><rect x="${x}" y="${y}" width="${width}" height="34" rx="17" fill="#f9f7e5" opacity=".94"/>
   <text class="hint-text" x="${x + width / 2}" y="${y + 22}" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="${fill}">${text}</text></g>`;
 }
@@ -122,6 +124,12 @@ export function walkTo(gsap, actor, x, { y = actor.y, face = Math.sign(x - actor
   const duration = Math.max(.3, Math.hypot(x - actor.x, (y ?? 0) - (actor.y ?? 0)) / speed);
   const tl = gsap.timeline().set(actor, { face }).to(actor, { x, ...(y === undefined ? {} : { y }), duration, ease: 'sine.inOut' });
   return tl.to(actor, { hop: -3, duration: .16, ease: 'sine.out', yoyo: true, repeat: Math.max(1, Math.round(duration / .16) - 1) }, 0).set(actor, { hop: 0 });
+}
+
+// Side-scrolling backgrounds: draw each layer's content twice, at x 0 and x 720 (art-kit.js strip()), and
+// call this every tick with the distance travelled; k is the layer's speed (far layers slow, near ones fast).
+export function scrollLayer(el, distance, k = 1, width = 720) {
+  el?.setAttribute('transform', `translate(${(-((distance * k) % width)).toFixed(1)} 0)`);
 }
 
 // Flashes a burst() from art-kit.js at (x, y).
