@@ -29,6 +29,7 @@ Some journeys turn their hero scene into a small game, playable on the desktop j
 | `uit-afrika` | land bridge: a group walks across a world map; press when the ice-age sea has dropped so it can cross the Bering Strait, three times with a faster tide | space |
 | `ruiters` | Parthian shot: a horse archer gallops past straw targets; press once a target is behind him and he shoots backwards, in rounds of one, two and three targets | space |
 | `pasta` | pasta press: an order slip names a shape; press when the turning bronze die brings it to the outlet (or turn it with the arrows), in rounds of one, two and three orders | space, arrows |
+| `sinterklaas` | chimneys: a town scrolls under a gift-bringer; drop a present a little early so it falls into a moving chimney, three rounds with three gift-bringers | space |
 
 - **Ambient demo.** When not in focus, the scene runs a short demo of the game now and then (a throw and a return, a tug at the sword), so it moves on phones and in the card too. It never needs input.
 - All visible text is Dutch. The characters are original, not copied from games or films (the made-up adventurer from the Zelda journeys is fine to reuse).

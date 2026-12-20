@@ -24,6 +24,7 @@ At the end of each new journey, add one line: which kit pieces it used, what it 
 
 - 33 `pasta`: used `C`, `frame`, `label`, `sparkle`, `heart`, `cloud`, `burst`, `hintBar`, `setupGame` and `burstAt`. Drew its own pasta press, bronze die, six pasta shapes, bowl, pot, ship and a camel (a near-copy of the `ruiters` pack camel; a third camel would make it worth sharing). The game needs arrows as well as space, so `npm run play` only presses space on the cue; the wrong-shape and arrow paths were checked with a one-off script.
 - 34 `miklagard`: used `frame`, `cloud`, `label`, `heart`, `hintBar` and `setupGame`. Drew a river chart, two views of a wooden boat, a boatbuilder and a Byzantine harbour. The game uses direction keys between space presses, so the full voyage needs a multi-key playtest.
+- 35 `sinterklaas`: used `C`, `frame`, `label`, `sparkle`, `heart`, `cloud`, `burst`, `strip`, `hintBar`, `setupGame`, `burstAt` and `scrollLayer`. `strip()` with `scrollLayer()` fitted the scrolling town exactly (two layers at different speeds). Drew its own stepped-gable houses with a matching `roofY()` for collisions, Sinterklaas on a horse (a third horse after `ruiters` and `zelda-mythen`, again in a different style), a sleigh with reindeer, the Befana, Ded Moroz and a small present. Nothing to note on friction.
 
 ## Past reviews
 
