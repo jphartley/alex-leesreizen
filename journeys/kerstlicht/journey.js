@@ -17,10 +17,10 @@ export default {
   },
   chapters: [
     { title:'De zon staat stil', short:'De zonnewende', label:'NEDERLAND · 21 DECEMBER', icon:'☼', aside:'De kortste dag', caption:'Een winteravond met de zon laag boven de velden. De stippellijnen zijn de banen van de zon in juni en in december. Zie je hoe de schommel aan het eind van zijn zwaai even stil lijkt te hangen?', note:'DE REIS BEGINT' },
-    { title:'Feest in het donker', short:'Midwinterfeesten', label:'STONEHENGE · ROME · HET NOORDEN', icon:'✺', aside:'Zou de zon terugkeren?', caption:'Stonehenge op de kortste dag: de zon gaat onder tussen de grote stenen. Ernaast brandt een vuur tegen het donker.', note:'KIJK EENS GOED' },
+    { title:'Feest in het donker', short:'Midwinterfeesten', label:'STONEHENGE · ROME · HET NOORDEN', icon:'✺', aside:'Zou de zon terugkeren?', caption:'Stonehenge op de kortste dag: de zon gaat onder tussen de grote stenen, en ernaast brandt een vuur tegen het donker. Onderaan een Romeins olielampje voor Saturnalia en een houtblok voor Yule.', note:'KIJK EENS GOED' },
     { title:'De Onoverwinnelijke Zon', short:'Sol Invictus', label:'ROME · 25 DECEMBER 274', icon:'✷', aside:'Na het keerpunt', caption:'Een munt met Sol Invictus en zijn stralenkrans. Daaronder vijf dagen: de zon blijft even laag, en op de 25e klimt ze weer.', note:'LEES GOED MEE' },
     { title:'Een feest of een rekensom?', short:'Twee verklaringen', label:'ROME · DE KALENDER VAN 354', icon:'✦', aside:'Twee verklaringen', caption:'Een oude kalender met op 25 december de zon én een ster. Erboven de rekensom: van 25 maart is het negen maanden tot 25 december.', note:'LEES RUSTIG VERDER' },
-    { title:'Feesten rond de zon', short:'Het jaar rond', label:'HET HELE JAAR · ZON EN MAAN', icon:'◐', aside:'Groter en kleiner', caption:'Het jaar als een wiel. De gouden band is het daglicht: dik in juni, dun in december. Zie je waar Pasen, Johannes en Kerstmis staan?', note:'BIJNA KLAAR' },
+    { title:'Feesten rond de zon', short:'Het jaar rond', label:'HET HELE JAAR · ZON EN MAAN', icon:'◐', aside:'Groter en kleiner', caption:'Het jaar als een wiel, met een zonnetje dat er langzaam omheen draait. De gouden band is het daglicht: dik in juni, dun in december. Zie je waar Pasen, Johannes en Kerstmis staan?', note:'BIJNA KLAAR' },
   ],
   dictionary: {
     zonnewende:'Het moment waarop de zon haar laagste of hoogste punt bereikt en weer omkeert.',

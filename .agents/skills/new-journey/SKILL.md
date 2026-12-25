@@ -63,7 +63,7 @@ Default export following the Taiwan schema: `slug`, `name` (short, for the switc
 Original inline SVG, drawn in code like Taiwan's. Export:
 
 - `hero(id)`: the scene for the journey home and chapter 1. `viewBox="0 0 720 760"`, `preserveAspectRatio="xMidYMid slice"`, and a `data-scene` attribute. Give moving parts classes for GSAP (like `.layer`, `.bird`, `.smoke`). Wrap elements that already have a `transform` attribute in a `<g>` before animating them.
-- `chapter(i, variant)`: illustrations for chapters 2 to n, `viewBox="0 0 720 650"`. Gentle motion uses only the shared CSS classes `m-float`, `m-bob`, `m-sway`, `m-drift`, `m-steam`, `m-twinkle` (with `style="--d:-2s"` for delays).
+- `chapter(i, variant)`: illustrations for chapters 2 to n, `viewBox="0 0 720 650"`. Gentle motion uses only the shared CSS classes `m-float`, `m-bob`, `m-sway`, `m-drift`, `m-steam`, `m-twinkle`, `m-spin` (slow rotation), `m-pulse` (breathing glow), `m-flicker` (flame), `m-rise` (sparks), `m-fall` (snow) and `m-glint` (a shine sweeping across), with `style="--d:-2s"` for delays. These classes set a CSS transform, so put them on an element without its own `transform` attribute (wrap it in a `<g>`), and the ones that animate opacity (`m-twinkle`, `m-pulse`, `m-rise`, `m-fall`, `m-glint`) override an `opacity` attribute, so dim such an element with a wrapping `<g opacity>`.
 - `completion()`: a closing illustration (720×650).
 - `card()`: the landing-page card; usually `hero` with another id. It is never animated.
 
