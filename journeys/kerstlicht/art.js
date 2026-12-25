@@ -1,7 +1,7 @@
 // Het terugkerende licht artwork: original SVG illustrations, all local, with no image services.
 // Every id is prefixed with the journey slug so several journeys can share a page.
 // The hero moves with GSAP (motion.js); the chapter scenes use only the shared m-* CSS classes.
-import { C, backdrop, label, sparkle, heart } from '../../art-kit.js';
+import { C, backdrop, label, sparkle, heart, rays, treeline } from '../../art-kit.js';
 
 const slug = 'kerstlicht';
 const SNOW = '#f6f3ea', BARK = '#6e5844', BARK_DARK = '#5a4636', WARM = '#f3d48a', STONE = '#8a8772', STONE_DARK = '#6d6b5c';
@@ -13,8 +13,6 @@ const at = (x, y, inner) => `<g transform="translate(${x} ${y})">${inner}</g>`;
 const dim = (op, inner) => `<g opacity="${op}">${inner}</g>`;
 const dl = v => v ? ` style="--d:${v}s"` : '';
 
-// A ring of n pointed rays around (0, 0).
-const rays = (n, inner, outer, fill, w = 4) => Array.from({ length: n }, (_, i) => `<path transform="rotate(${f1(i * 360 / n)})" d="M${-w} ${-inner}L0 ${-outer}L${w} ${-inner}Z" fill="${fill}"/>`).join('');
 // A chapter sun: slowly turning rays, an optional breathing halo, and a two-tone disc.
 const sun = (x, y, r, { fill = '#f6d68a', core = '#fae6b0', ray = '#f2d98f', n = 12, halo = 0, delay = 0 } = {}) => at(x, y,
   `${halo ? dim(halo, `<circle class="m-pulse"${dl(delay)} r="${f1(r * 2)}" fill="${ray}"/>`) : ''}<g class="m-spin"${dl(delay)}>${rays(n, r + 4, f1(r * 1.8), ray)}</g><circle r="${r}" fill="${fill}"/><circle r="${f1(r * .7)}" fill="${core}"/>`);
@@ -110,7 +108,6 @@ function midwinter(id) {
   const stars = Array.from({ length: 34 }, (_, i) => { const x = (i * 137 + 23) % 720, y = 10 + (i * 71) % 250; return `<circle class="star-dot" cx="${x}" cy="${y}" r="${f1(.7 + (i % 4) * .35)}" fill="#fbf3dc" opacity="${f1(.95 - y / 320)}"/>`; }).join('');
   const geese = [[0, 0], [-14, -7], [-28, -14], [-42, -21], [-14, 7], [-28, 14], [-42, 21]].map(([x, y]) => `<path class="goose" d="M${x - 6} ${y}q3-4 6 0q3-4 6 0" stroke="#55697a" stroke-width="1.6" fill="none" stroke-linecap="round"/>`).join('');
   const sails = [20, 110, 200, 290].map(a => `<g transform="rotate(${a} 424 434)"><path d="M422.6 434V397H425.4V434Z" fill="${V}"/><path d="M425.4 399H433V428H425.4Z" fill="none" stroke="${V}" stroke-width="1.3"/><path d="M425.4 406H433M425.4 413H433M425.4 420H433" stroke="${V}" stroke-width=".9"/></g>`).join('');
-  const treeline = (x0, n, base, top) => `<path d="M${x0} ${base}V${top}${Array.from({ length: n }, (_, k) => `q13 ${-(16 + (k * 37) % 22)} 26 0`).join('')}V${base}Z" fill="#7f9386"/>`;
   const glints = [[120, 522], [205, 540], [330, 522], [402, 514], [452, 536], [700, 522], [668, 566], [380, 584], [300, 592], [470, 598], [205, 604], [92, 584], [640, 604], [250, 512], [560, 522], [520, 592]].map(([x, y], i) => glint(x, y, 3 + i % 3, '#fffdf2', 'snow-glint')).join('');
   const shines = `<ellipse class="shine" cx="420" cy="590" rx="70" ry="4" fill="#fffbe8" opacity="0"/><ellipse class="shine" cx="560" cy="620" rx="50" ry="3" fill="#fffbe8" opacity="0"/><ellipse class="shine" cx="300" cy="640" rx="60" ry="3" fill="#fffbe8" opacity="0"/>`;
   const steps = [[580, 566], [546, 570], [510, 573], [474, 575], [438, 576], [402, 576], [366, 575], [330, 573]].map(([x, y], i) => `<ellipse cx="${x + (i % 2 ? 6 : -6)}" cy="${y}" rx="5.5" ry="2.8" fill="#dcded4"/>`).join('');
@@ -139,7 +136,7 @@ function midwinter(id) {
     <g class="sails">${sails}<circle cx="424" cy="434" r="2.6" fill="${V}"/></g>
   </g>
   <path class="layer" d="M-10 486Q90 452 200 470T420 468T620 458T730 470V520H-10Z" fill="#a3ab9c"/>
-  <g class="layer">${treeline(-20, 11, 500, 484)}${treeline(590, 6, 500, 486)}</g>
+  <g class="layer">${treeline(500, 484, 26, '#7f9386', '', -20, 266)}${treeline(500, 486, 26, '#7f9386', '', 590, 740)}</g>
   <path class="layer" d="M-10 500Q160 486 340 498T730 492V760H-10Z" fill="#e9e6da"/>
   <path d="M556 542H662L614 598H500Z" fill="#cfd4d0" opacity=".5"/>
   <g class="layer" transform="translate(604 540) scale(1.12)">${farmhouse()}</g>

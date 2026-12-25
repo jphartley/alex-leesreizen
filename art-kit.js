@@ -27,13 +27,17 @@ export const backdrop = (bg, inner) => `<rect width="720" height="650" fill="${b
 export const label = (x, y, text, size = 15, fill = '#687366', anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="sans-serif" font-size="${size}" font-weight="700" fill="${fill}">${text}</text>`;
 // A four-pointed twinkling star; d is the CSS animation delay in seconds (use negatives to stagger).
 export const sparkle = (x, y, s, d = 0, fill = '#a28056') => `<path class="m-twinkle" style="--d:${d}s" d="m${x} ${y - 10 * s} ${3 * s}-${10 * s} ${3 * s} ${10 * s} ${10 * s} ${3 * s}-${10 * s} ${3 * s}-${3 * s} ${10 * s}-${3 * s}-${10 * s}-${10 * s}-${3 * s}Z" fill="${fill}" transform="translate(${-3 * s} ${7 * s})"/>`;
+// A ring of n pointed rays around (0, 0), from radius inner out to radius outer, each w wide at its base:
+// sun rays, haloes, bursts. Place it with <g transform="translate(x y)"> and put any class (m-spin,
+// m-twinkle, a GSAP class) on a group around it.
+export const rays = (n, inner, outer, fill, w = 4) => Array.from({ length: n }, (_, i) => `<path transform="rotate(${(i * 360 / n).toFixed(1)})" d="M-${w} -${inner}L0 -${outer}L${w} -${inner}Z" fill="${fill}"/>`).join('');
 // A heart about 48 wide at scale 1, centred near its origin. HEART is the bare path for strokes.
 export const HEART = 'M0 -6c-6-12-24-11-24 4c0 12 15 21 24 29c9-8 24-17 24-29c0-15-18-16-24-4Z';
 export const heart = (x, y, s, fill) => `<path transform="translate(${x} ${y}) scale(${s})" d="${HEART}" fill="${fill}"/>`;
-// A grass tuft standing on (x, y). The default class 'tuft' is for GSAP; use 'm-sway' in chapter art.
 // A layer for side-scrolling backgrounds: its content twice, 720 apart, so game.js scrollLayer() can shift
 // it by up to 720 without a gap. Draw content that starts and ends at the same height.
 export const strip = (cls, inner) => `<g class="${cls}">${inner}<g transform="translate(720 0)">${inner}</g></g>`;
+// A grass tuft standing on (x, y). The default class 'tuft' is for GSAP; use 'm-sway' in chapter art.
 export const tuft = (x, y, fill = '#6f9a78', cls = 'tuft') => `<path class="${cls}" d="M${x - 10} ${y}l4-22 5 16 4-24 5 22 5-14 2 22Z" fill="${fill}"/>`;
 // A small flower standing on (x, y).
 export const flower = (x, y, fill = C.cream) => `<g transform="translate(${x} ${y})"><path d="M0 0v-12" stroke="${C.moss}" stroke-width="2"/><circle cy="-14" r="4.5" fill="${fill}"/><circle cy="-14" r="1.8" fill="${C.yellow}"/></g>`;
@@ -152,4 +156,12 @@ export const boar = () => `<ellipse rx="46" ry="7" fill="${C.green}" opacity=".1
 
 // A burst of light rays for hits and rewards: <g class="burst" opacity="0"> with <g class="burst-rays">.
 // Animate it with burstAt() from game.js.
-export const burst = (rays = 10, inner = 14, outer = 40) => `<g class="burst" opacity="0"><g class="burst-rays">${Array.from({ length: rays }, (_, i) => `<path transform="rotate(${(i * 360 / rays).toFixed(1)})" d="M-3 -${inner}L0 -${outer}L3 -${inner}Z" fill="${C.glow}"/>`).join('')}<circle r="${inner}" fill="${C.glow}" opacity=".8"/></g></g>`;
+export const burst = (n = 10, inner = 14, outer = 40) => `<g class="burst" opacity="0"><g class="burst-rays">${rays(n, inner, outer, C.glow, 3)}<circle r="${inner}" fill="${C.glow}" opacity=".8"/></g></g>`;
+
+// A pack camel standing on (x, y) and facing right, about 104 tall at k = 1. load is SVG for what it
+// carries, drawn in camel units on its back (the top of the hump is near y -100); the default is a plain
+// rust pack. (Taklamakan draws its own camel in another style.)
+export const camel = (x, y, k = 1, load = `<rect x="-24" y="-100" width="36" height="22" rx="5" fill="${C.rust}"/><path d="M-24 -90H12" stroke="${C.cream}" stroke-width="2" opacity=".6"/>`) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-30 -56l-4 56M-14 -56l2 56M18 -56l-2 56M32 -56l4 56" stroke="#b08f68" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-42 -60Q-34 -98 -8 -82Q6 -104 28 -80Q42 -72 40 -56Q0 -46 -42 -56Z" fill="#c9a77c"/>
+    <path d="M34 -66Q56 -80 56 -102L68 -104Q74 -96 64 -94Q62 -72 44 -56Z" fill="#c9a77c"/><circle cx="64" cy="-100" r="1.8" fill="${C.ink}"/>
+    ${load}</g>`;

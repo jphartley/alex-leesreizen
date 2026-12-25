@@ -6,7 +6,7 @@
 // separate groups (.rt-leg) that motion.js swings around their hips. The rider has two poses: riding
 // (.rt-ride, reins in hand) and the Parthian shot (.rt-shoot, turned in the saddle with the bow drawn
 // backwards). The positions motion.js needs are exported.
-import { C, SKINS, frame, label, sparkle, heart, tuft, cloud, burst, strip as kitStrip } from '../../art-kit.js';
+import { C, SKINS, frame, label, sparkle, heart, tuft, cloud, burst, camel, strip as kitStrip } from '../../art-kit.js';
 import { hintBar } from '../../game.js';
 
 export const startHint = 'Klik op de steppe en rijd mee als boogschutter';
@@ -148,17 +148,13 @@ function relief() {
     <g class="m-bob">${pair(360, 466)}</g>
     ${tufts([150, 560], 470, '#c3b28c')}`);
 }
-function camel(x, y, k = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-30 -56l-4 56M-14 -56l2 56M18 -56l-2 56M32 -56l4 56" stroke="#b08f68" stroke-width="7" stroke-linecap="round"/>
-    <path d="M-42 -60Q-34 -98 -8 -82Q6 -104 28 -80Q42 -72 40 -56Q0 -46 -42 -56Z" fill="#c9a77c"/>
-    <path d="M34 -66Q56 -80 56 -102L68 -104Q74 -96 64 -94Q62 -72 44 -56Z" fill="#c9a77c"/><circle cx="64" cy="-100" r="1.8" fill="${C.ink}"/>
-    <g transform="translate(-6 -96)"><rect x="-12" y="0" width="24" height="16" rx="3" fill="${C.rust}"/>${[-8, -3, 2, 7].map(a => `<path d="M${a} 2v-16" stroke="${RIDER.bow}" stroke-width="1.6"/><path d="M${a} -14l-3 -5h6Z" fill="${C.cream}"/>`).join('')}</g></g>`;
-}
+// A quiver of arrows for the camels' backs (see camel() in art-kit.js).
+const quiver = `<g transform="translate(-6 -96)"><rect x="-12" y="0" width="24" height="16" rx="3" fill="${C.rust}"/>${[-8, -3, 2, 7].map(a => `<path d="M${a} 2v-16" stroke="${RIDER.bow}" stroke-width="1.6"/><path d="M${a} -14l-3 -5h6Z" fill="${C.cream}"/>`).join('')}</g>`;
 function parthian() {
   return frame('Een ruiter draait zich om op zijn galopperende paard en schiet naar achteren, terwijl kamelen nieuwe pijlen brengen', `<rect width="720" height="650" fill="#f0e2c3"/>
     <circle cx="150" cy="140" r="50" fill="#f3d39a"/>
     <path d="M0 360Q160 320 320 350T720 330V650H0Z" fill="#dcc296"/>
-    <g class="m-drift">${camel(470, 380, .55)}${camel(560, 372, .55)}${camel(650, 366, .55)}</g>
+    <g class="m-drift">${camel(470, 380, .55, quiver)}${camel(560, 372, .55, quiver)}${camel(650, 366, .55, quiver)}</g>
     <path d="M0 450Q200 410 420 440T720 430V650H0Z" fill="#cfb282"/>
     <g class="m-drift" style="--d:-3s"><g transform="translate(150 260) rotate(-8)">${flyingArrow()}</g><g transform="translate(90 300) rotate(-4)">${flyingArrow()}</g></g>
     <g class="m-bob"><g transform="translate(420 560)"><ellipse cy="2" rx="70" ry="7" fill="${C.ink}" opacity=".12"/>${horse({ p: { coat: '#f0ead8', dark: '#d6ccb4', mane: '#8b7a64', hoof: '#6b5a48' }, legs: [32, 16, -30, -12], rider: rider('shoot') })}</g></g>

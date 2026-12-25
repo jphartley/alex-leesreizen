@@ -7,7 +7,7 @@
 // (.pa-drop, one .pa-shape per kind) falls into the bowl, where it stays (.pa-in). An order slip on the
 // wall (.pa-slip-title, .pa-line, .pa-tick) shows what to make. Behind: a window on Vesuvius, a rack of
 // drying spaghetti and a pot of steaming water. The positions motion.js needs are exported.
-import { C, frame, label, sparkle, heart, cloud, burst } from '../../art-kit.js';
+import { C, frame, label, sparkle, heart, cloud, burst, camel } from '../../art-kit.js';
 import { hintBar } from '../../game.js';
 
 export const startHint = 'Klik op de pastapers en maak de bestelling klaar';
@@ -126,12 +126,8 @@ export const card = () => workshop({ game: false });
 
 // ---- Chapters 2 to 6 and the completion ------------------------------------------------------------------
 
-function camel(x, y, k = 1, pack = C.rust) {
-  return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-30 -56l-4 56M-14 -56l2 56M18 -56l-2 56M32 -56l4 56" stroke="#b08f68" stroke-width="7" stroke-linecap="round"/>
-    <path d="M-42 -60Q-34 -98 -8 -82Q6 -104 28 -80Q42 -72 40 -56Q0 -46 -42 -56Z" fill="#c9a77c"/>
-    <path d="M34 -66Q56 -80 56 -102L68 -104Q74 -96 64 -94Q62 -72 44 -56Z" fill="#c9a77c"/><circle cx="64" cy="-100" r="1.8" fill="${C.ink}"/>
-    <rect x="-24" y="-100" width="36" height="22" rx="5" fill="${pack}"/><path d="M-24 -90H12" stroke="${C.cream}" stroke-width="2" opacity=".6"/></g>`;
-}
+// The pack on a camel's back (see camel() in art-kit.js), in another colour.
+const pack = fill => `<rect x="-24" y="-100" width="36" height="22" rx="5" fill="${fill}"/><path d="M-24 -90H12" stroke="${C.cream}" stroke-width="2" opacity=".6"/>`;
 function ship(x, y, k = 1) {
   return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-60 0H60L44 22H-44Z" fill="${C.woodDark}"/><path d="M0 0V-96" stroke="${C.woodDark}" stroke-width="5"/>
     <path d="M2 -92Q46 -60 40 -8H2Z" fill="${C.cream}"/><path d="M-2 -80L-40 -10H-2Z" fill="#efe3c6"/></g>`;
@@ -146,7 +142,7 @@ function silkRoad() {
     <path d="M440 330Q520 316 720 326" stroke="#c6dad6" stroke-width="3" fill="none"/>
     <path d="M30 420Q180 380 300 410Q400 436 520 400Q600 376 690 390" stroke="${C.rust}" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round" fill="none"/>
     ${label(70, 470, 'CHINA', 15, '#8a6a4a')}${label(650, 450, 'SICILIË', 15, '#4f6f73')}
-    <g class="m-drift">${camel(150, 520, .7)}${camel(250, 530, .7, C.olive)}${camel(350, 520, .7, C.gold)}</g>
+    <g class="m-drift">${camel(150, 520, .7)}${camel(250, 530, .7, pack(C.olive))}${camel(350, 520, .7, pack(C.gold))}</g>
     <g class="m-bob">${ship(590, 360, .8)}</g>
     <path d="M0 560Q180 540 360 556Q420 560 440 650H0Z" fill="#d7b981"/>
     <g transform="translate(70 590)"><path d="M0 0V-70M120 0V-70M-6 -66H126" stroke="${C.woodDark}" stroke-width="5"/>
