@@ -24,6 +24,8 @@ At the end of each new journey, add one line: which kit pieces it used, what it 
 
 - 37 `bahai`: used `C`, `SKINS`, `backdrop`, `label`, `sparkle`, `rays`, `heart`, `cloud` and `palm` (hero and shrine chapter; the gardens really have palms). Drew its own cypress, Shrine of the Báb (reused in the hero, chapter 6 and the completion), a plain standing person (holding hands in chapter 4, visitors in chapter 6), a lon/lat helper for two maps, a nine-pointed star and the Lotus Temple. Shareable: the cypress and the plain person, if another journey needs them. No friction.
 
+- 38 `maanlanding`: used `C`, `frame`, `label`, `setupGame` and `hintBar`. Drew a lunar module, a suited astronaut, craters, a period television, a vacuum chamber and a radio telescope. The astronaut and lander recur across the illustrations. No kit changes needed.
+
 ## Past reviews
 
 - After 23: created `art-kit.js`, `game.js` and `npm run play` from the code journeys 20–23 had in common.

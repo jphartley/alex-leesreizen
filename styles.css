@@ -75,3 +75,7 @@
 }
 /* Hero scenes that contain a keyboard game focus the SVG itself. */
 .hero-art svg[tabindex]{cursor:pointer}.hero-art svg[tabindex]:focus{outline:none}.hero-art svg[tabindex]:focus-visible{outline:3px solid #b77832;outline-offset:-4px}
+
+/* Keep the date legible against space and the caption legible on sunlit lunar dust. */
+.hero-art > [data-scene="maanlanding"] ~ .stamp { color: #d0dace; border-color: #9eb4a8; }
+.hero-art > [data-scene="maanlanding"] ~ .illustration-caption { color: #293d37; text-shadow: 0 1px 5px #f4edda; }
