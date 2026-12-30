@@ -67,7 +67,7 @@ Original inline SVG, drawn in code like Taiwan's. Export:
 - `completion()`: a closing illustration (720×650).
 - `card()`: the landing-page card; usually `hero` with another id. It is never animated.
 
-**Shared kit, fit first:** design each illustration from the text first. Only then use pieces from `../../art-kit.js` where they are exactly what you would have drawn anyway: `C` (the house palette), `SKINS` (skin tones), `frame` (the 720×650 chapter `<svg>` wrapper), scenery (`backdrop`, `label`, `sparkle`, `rays`, `heart`, `tuft`, `flower`, `cloud`, `treeline`, `palm`, `strip`) and figures (`adventurer`, `princess`, `fairy`, `desertKing`, `boar`, `camel`, swords). Never shape a scene around what the kit offers, and draw new things freely; most of a journey's art should be its own. The rules are in `docs/kit.md`.
+**Shared kit, fit first:** design each illustration from the text first. Only then use pieces from `../../art-kit.js` where they are exactly what you would have drawn anyway: `C` (the house palette), `SKINS` (skin tones), `frame` (the 720×650 chapter `<svg>` wrapper), group and CSS-motion helpers (`at`, `dim`, `dl`), scenery (`backdrop`, `label`, `sparkle`, `flame`, `rays`, `heart`, `tuft`, `flower`, `cloud`, `treeline`, `palm`, `strip`) and figures (`adventurer`, `princess`, `fairy`, `desertKing`, `boar`, `camel`, swords). Never shape a scene around what the kit offers, and draw new things freely; most of a journey's art should be its own. The rules are in `docs/kit.md`.
 
 Rules for every SVG:
 

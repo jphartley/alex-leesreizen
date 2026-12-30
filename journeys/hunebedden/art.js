@@ -1,7 +1,7 @@
 // Hunebedden en Stonehenge artwork: original SVG illustrations, all local, with no image services.
 // Every id is prefixed with the journey slug so several journeys can share a page.
 // The hero moves with GSAP (motion.js); the chapter scenes use only the shared m-* CSS classes.
-import { C, SKINS, frame, backdrop, label, sparkle, rays, heart, cloud, treeline, tuft, flower } from '../../art-kit.js';
+import { C, SKINS, frame, at, dim, dl, backdrop, label, sparkle, flame, rays, heart, cloud, treeline, tuft, flower } from '../../art-kit.js';
 
 const slug = 'hunebedden';
 const GRANITE = '#9c9989', GRANITE_D = '#706e60', GRANITE_L = '#cfc9b4', GRANITE_DEEP = '#2d2b24';
@@ -11,9 +11,6 @@ const HEATHER = ['#b5748a', '#cc8fa4', '#8f586c', '#dfadc0'];
 const TUNICS = [C.rust, C.tunic, C.sage, C.gold, '#8f6372', '#7a6850', C.moss];
 
 const f1 = n => +n.toFixed(1);
-const at = (x, y, inner, k = 1) => `<g transform="translate(${f1(x)} ${f1(y)})${k !== 1 ? ` scale(${k})` : ''}">${inner}</g>`;
-const dim = (op, inner) => `<g opacity="${op}">${inner}</g>`;
-const dl = v => v ? ` style="--d:${v}s"` : '';
 const cl = (c, d = 0) => c ? ` class="${c}"${dl(d)}` : '';
 
 // ---- Shared Neolithic & landscape helpers -----------------------------------------------------------
@@ -337,7 +334,7 @@ function monumentTypes() {
   const fire = at(638, 562, `
     <circle class="m-pulse" cy="-14" r="30" fill="url(#${p}-fire)"/>
     <path d="M-12 2L10 -4M-10 -4L12 2" stroke="#6d4c33" stroke-width="4" stroke-linecap="round"/>
-    <g class="m-flicker"><path d="M0 0Q-9 -7 -6 -18Q-2 -26 0 -32Q3 -25 6 -18Q9 -7 0 0Z" fill="#eb9b42"/><path d="M0 -1Q-5 -5 -3 -13Q0 -20 3 -13Q5 -5 0 -1Z" fill="#fce19c"/></g>`);
+    ${flame(0, 0)}`);
 
   const defs = `<clipPath id="${p}-a0"><path d="${archPath(144)}"/></clipPath>
     <clipPath id="${p}-a1"><path d="${archPath(360)}"/></clipPath>
@@ -477,10 +474,7 @@ function solstice() {
     <circle class="m-pulse"${dl(d)} cy="-32" r="34" fill="url(#${p}-fire)"/>
     <path d="M-9 0L-3 -22M9 0L3 -22M0 0V-22" stroke="#3c352f" stroke-width="2.6" stroke-linecap="round"/>
     <path d="M-12 -22H12L8 -15H-8Z" fill="#5e4b3c"/>
-    <g class="m-flicker"${dl(d)}>
-      <path d="M0 -21Q-8 -28 -5 -38Q-2 -46 0 -52Q3 -46 5 -38Q8 -28 0 -21Z" fill="#ef9c42"/>
-      <path d="M0 -22Q-4 -27 -2.5 -34Q0 -41 2.5 -34Q4 -27 0 -22Z" fill="#fff0b8"/>
-    </g>`);
+    ${flame(0, -21, .95, d)}`);
 
   const watcher = (x, y, cloak, head, k = 1) => at(x, y, `
     <ellipse cy="1" rx="12" ry="3" fill="#1e2920" opacity=".35"/>
@@ -672,7 +666,7 @@ function evening() {
   const fire = at(256, 446, `
     <circle class="m-pulse" cy="-12" r="36" fill="url(#${p}-fire)"/>
     <path d="M-11 2L9 -3M-9 -3L11 2" stroke="#5d402b" stroke-width="3.6" stroke-linecap="round"/>
-    <g class="m-flicker"><path d="M0 0Q-8 -6 -5 -16Q-2 -23 0 -28Q2 -23 5 -16Q8 -6 0 0Z" fill="#ef9e44"/><path d="M0 -1Q-4 -4 -2.5 -11Q0 -17 2.5 -11Q4 -4 0 -1Z" fill="#fff0bc"/></g>`);
+    ${flame(0, 0, .88)}`);
 
   const defs = `<clipPath id="${p}-disc"><circle cx="360" cy="315" r="223"/></clipPath>
     <linearGradient id="${p}-sky" x2="0" y2="1"><stop stop-color="#394d63"/><stop offset=".62" stop-color="#6f8089"/><stop offset="1" stop-color="#dfba8c"/></linearGradient>

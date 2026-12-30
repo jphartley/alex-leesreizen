@@ -2,8 +2,10 @@
 // journeys need, and a cast of original figures for the Zelda journeys (and any other adventure). Every
 // helper returns an SVG string. Nothing here uses an id, so the slug-prefix rule doesn't apply; nor
 // does it touch browser globals, so npm run check can import it in Node.
-// Import what you need: import { C, frame, backdrop, sparkle, adventurer } from '../../art-kit.js';
+// Import what you need: import { C, frame, at, backdrop, sparkle, adventurer } from '../../art-kit.js';
 // Older journeys keep their own copies; don't move them over unless asked.
+
+const f1 = n => +n.toFixed(1);
 
 // The house palette: warm paper, muted greens, soft creams and earth tones.
 export const C = { ink: '#3b342e', cream: '#f7f1df', paper: '#fbf6e6', green: '#284f3d', sage: '#517c67', olive: '#9cac66', moss: '#6f9463', wood: '#b8916b', woodDark: '#8c6a4c', rust: '#b76e55', yellow: '#e8c65a', gold: '#c9a24a', skin: '#e3b9a0', hair: '#6b4a32', tunic: '#5f7f9b', tunicDark: '#4d6a84', stone: '#a9ab9a', stoneDark: '#8e9182', stoneLight: '#c9cbb9', glow: '#fff8df', rose: '#c98f9d', pink: '#e3b0b8', blond: '#d9b46a', purple: '#6a5872', purpleDark: '#4f4157' };
@@ -15,6 +17,13 @@ export const SKINS = ['#e3b9a0', '#c99572', '#f0cdb4', '#a8775a', '#d7a988', '#8
 // A chapter illustration (720×650): the <svg> with its Dutch aria-label, optional <defs> content, and the
 // scene. It fills its box (slice), like the hero.
 export const frame = (label, inner, defs = '') => `<svg viewBox="0 0 720 650" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">${defs ? `<defs>${defs}</defs>` : ''}${inner}</svg>`;
+// Places inner SVG at (x, y), optionally scaled by k.
+export const at = (x, y, inner, k = 1) => `<g transform="translate(${f1(x)} ${f1(y)})${k !== 1 ? ` scale(${k})` : ''}">${inner}</g>`;
+// Wraps an element whose CSS class animates opacity (m-pulse, m-twinkle, m-rise, m-fall, m-glint) so its
+// peak opacity stays at op instead of being overridden by the animation.
+export const dim = (op, inner) => `<g opacity="${op}">${inner}</g>`;
+// CSS animation-delay attribute fragment for m-* classes (use negatives to stagger); empty when 0.
+export const dl = d => d ? ` style="--d:${d}s"` : '';
 
 // A palm tree standing on (x, y), h tall, its crown leaning lean pixels sideways; k scales the crown.
 // The default class 'palm' is for GSAP (use cls = '' for none). angles are the frond angles (each is drawn
@@ -27,6 +36,9 @@ export const backdrop = (bg, inner) => `<rect width="720" height="650" fill="${b
 export const label = (x, y, text, size = 15, fill = '#687366', anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="sans-serif" font-size="${size}" font-weight="700" fill="${fill}">${text}</text>`;
 // A four-pointed twinkling star; d is the CSS animation delay in seconds (use negatives to stagger).
 export const sparkle = (x, y, s, d = 0, fill = '#a28056') => `<path class="m-twinkle" style="--d:${d}s" d="m${x} ${y - 10 * s} ${3 * s}-${10 * s} ${3 * s} ${10 * s} ${10 * s} ${3 * s}-${10 * s} ${3 * s}-${3 * s} ${10 * s}-${3 * s}-${10 * s}-${10 * s}-${3 * s}Z" fill="${fill}" transform="translate(${-3 * s} ${7 * s})"/>`;
+// A warm three-layer flame standing on (x, y), about 32 tall at k = 1; d is the CSS animation delay.
+// Pass cls = '' for no CSS class (for example in a GSAP hero scene).
+export const flame = (x, y, k = 1, d = 0, cls = 'm-flicker') => at(x, y, `<g${cls ? ` class="${cls}"${dl(d)}` : ''}><path d="M0 0Q-9 -6 -6 -16Q-4 -24 0 -32Q4 -24 6 -16Q9 -6 0 0Z" fill="#eea24c"/><path d="M0 0Q-5 -4 -3.5 -11Q-2 -16 0 -21Q2 -16 3.5 -11Q5 -4 0 0Z" fill="#f6cc6a"/><path d="M0 -1Q-2.5 -3 -1.8 -7Q0 -11 1.8 -7Q2.5 -3 0 -1Z" fill="#fdf0c8"/></g>`, k);
 // A ring of n pointed rays around (0, 0), from radius inner out to radius outer, each w wide at its base:
 // sun rays, haloes, bursts. Place it with <g transform="translate(x y)"> and put any class (m-spin,
 // m-twinkle, a GSAP class) on a group around it.

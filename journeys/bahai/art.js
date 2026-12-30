@@ -3,7 +3,7 @@
 // The hero moves with GSAP (motion.js); the chapter scenes use only the shared m-* CSS classes.
 // No figure stands for the Báb, Bahá'u'lláh or any prophet: they appear only through places and
 // symbols (a gate, a route map, lamps, the shrine).
-import { C, SKINS, backdrop, label, sparkle, rays, heart, cloud, palm } from '../../art-kit.js';
+import { C, SKINS, frame, at, dim, dl, backdrop, label, sparkle, flame, rays, heart, cloud, palm } from '../../art-kit.js';
 
 const slug = 'bahai';
 const STONE = '#efe8d8', STONE_SHADE = '#e0d5bd', TRIM = '#e2d6ba', GOLD = '#d6a640', GOLD_L = '#efcb6a', GOLD_D = '#b5852b';
@@ -12,10 +12,6 @@ const BLOOMS = ['#d9714f', '#e9a04a', '#e6c15a', '#d98aa0'];
 const HOUSES = ['#f4efe3', '#efe6d3', '#e9dcc3', '#f7f2e8'];
 
 const f1 = n => +n.toFixed(1);
-const at = (x, y, inner, k = 1) => `<g transform="translate(${f1(x)} ${f1(y)})${k !== 1 ? ` scale(${k})` : ''}">${inner}</g>`;
-// m-pulse and m-twinkle animate opacity, so a dimmed element gets its opacity from a wrapping group.
-const dim = (op, inner) => `<g opacity="${op}">${inner}</g>`;
-const dl = v => v ? ` style="--d:${v}s"` : '';
 const cl = (c, d) => c ? ` class="${c}"${dl(d)}` : '';
 const starPath = (r, k = .5, n = 5) => 'M' + Array.from({ length: 2 * n }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / n, q = i % 2 ? r * k : r; return `${f1(Math.cos(a) * q)} ${f1(Math.sin(a) * q)}`; }).join('L') + 'Z';
 
@@ -190,8 +186,7 @@ function gate() {
     <g class="m-sway"${dl(-s)}><path d="M0 -31V-48" stroke="${C.moss}" stroke-width="2"/><circle cx="0" cy="-58" r="17" fill="#5f8a5c"/><circle cx="-10" cy="-48" r="10" fill="#6f9463"/><circle cx="11" cy="-48" r="10" fill="#4f7766"/>
     ${[[-8, -62], [6, -66], [10, -50], [-12, -46], [0, -52]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="3.6" fill="#d98aa0"/><circle cx="${a}" cy="${b}" r="1.4" fill="#f3c7d0"/>`).join('')}</g>`);
   const bird = (x, y, d) => `<g class="m-drift"${dl(d)}><path d="M${x - 8} ${y}q4-5 8 0q4-5 8 0" stroke="#7a6a50" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`;
-  return `<svg viewBox="0 0 720 650" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Een hoge poort met blauwgroene tegels en gouden versieringen in Shiraz. Door de open boog loopt een pad tussen cypressen naar een helder licht aan de horizon. Links van de poort staat een koopmanskraam met rollen gekleurde stof en een weegschaal, rechts staan potten met rozen">
-  <defs><clipPath id="${p}-arch"><path d="${A}"/></clipPath><linearGradient id="${p}-dawn" x2="0" y2="1"><stop stop-color="#cfdccf"/><stop offset=".6" stop-color="#f6e2b6"/><stop offset="1" stop-color="#f3cf98"/></linearGradient></defs>
+  return frame('Een hoge poort met blauwgroene tegels en gouden versieringen in Shiraz. Door de open boog loopt een pad tussen cypressen naar een helder licht aan de horizon. Links van de poort staat een koopmanskraam met rollen gekleurde stof en een weegschaal, rechts staan potten met rozen', `
   ${backdrop('#eadcc7', '#f4e8d2')}
   ${label(360, 128, 'SHIRAZ · 1844', 15, '#7a6a50')}
   ${bird(176, 176, 0)}${bird(552, 150, -5)}${bird(590, 186, -9)}
@@ -213,8 +208,7 @@ function gate() {
   <path d="M284 500H436V508H284Z" fill="#e6d8b8"/><path d="M272 508H448V516H272Z" fill="#d9c9a6"/>
   ${cypress(214, 504, 150, 'm-sway', -2)}${cypress(506, 504, 150, 'm-sway', -5)}
   ${stall}${pot(566, 1)}${pot(616, 3)}
-  ${sparkle(360, 176, .6, -1, C.gold)}
-  </svg>`;
+  ${sparkle(360, 176, .6, -1, C.gold)}`, `<clipPath id="${p}-arch"><path d="${A}"/></clipPath><linearGradient id="${p}-dawn" x2="0" y2="1"><stop stop-color="#cfdccf"/><stop offset=".6" stop-color="#f6e2b6"/><stop offset="1" stop-color="#f3cf98"/></linearGradient>`);
 }
 
 // ---- Chapter 3: the route of the exile --------------------------------------------------------------
@@ -241,8 +235,7 @@ function exile() {
   const dot = ([x, y], n) => `<circle cx="${x}" cy="${y}" r="9" fill="${C.rust}"/>${label(x, y + 4.5, n, 11, C.cream)}`;
   const boat = at(176, 292, `<g class="m-bob"><path d="M-12 0H12L8 5H-8Z" fill="${C.woodDark}"/><path d="M0 -1V-20L11 -3Z" fill="${C.paper}"/><path d="M-1 -3V-15L-9 -3Z" fill="#efe2c4"/></g>`);
   const akko = at(A[0] + 2, A[1] - 2, `${dim(.55, `<circle class="m-pulse" r="22" fill="${C.yellow}"/>`)}`);
-  return `<svg viewBox="0 0 720 650" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Een oude kaart van het Midden-Oosten met zeeën, rivieren en een gestippelde route met vijf genummerde steden: Teheran, Bagdad, Istanbul, Edirne en ten slotte Akko aan de Middellandse Zee, waar een scheepje heen vaart. Over Turkije staat Ottomaanse Rijk">
-  <defs><clipPath id="${p}-clip"><rect x="80" y="70" width="560" height="510" rx="10"/></clipPath></defs>
+  return frame('Een oude kaart van het Midden-Oosten met zeeën, rivieren en een gestippelde route met vijf genummerde steden: Teheran, Bagdad, Istanbul, Edirne en ten slotte Akko aan de Middellandse Zee, waar een scheepje heen vaart. Over Turkije staat Ottomaanse Rijk', `
   <rect width="720" height="650" fill="#eadcc7"/>
   <rect x="68" y="58" width="584" height="534" rx="16" fill="#d6c39d"/><rect x="80" y="70" width="560" height="510" rx="10" fill="#f1e6cc"/>
   <g clip-path="url(#${p}-clip)">
@@ -256,8 +249,7 @@ function exile() {
     ${label(562, 290, 'TEHERAN', 12, '#5c4f3d')}${label(447, 396, 'BAGDAD', 12, '#5c4f3d')}${label(206, 186, 'ISTANBUL', 12, '#5c4f3d', 'start')}${label(140, 136, 'EDIRNE', 12, '#5c4f3d')}${label(304, 408, 'AKKO', 13, '#5c4f3d')}
     ${at(588, 526, `<circle r="20" fill="#efe2c4" stroke="#c9b48a"/><path d="M0 -16L5 0L0 16L-5 0Z" fill="#c9b48a"/><path d="M0 -16L5 0H-5Z" fill="${C.rust}"/>${label(0, -24, 'N', 11, '#7a6a50')}`)}
   </g>
-  <path d="M228 540H492V572H228Z" fill="#f7efda" stroke="#c9b48a" stroke-width="1.5"/>${label(360, 561, 'DE REIS VAN BAHÁ’U’LLÁH', 13, '#7a6a50')}
-  </svg>`;
+  <path d="M228 540H492V572H228Z" fill="#f7efda" stroke="#c9b48a" stroke-width="1.5"/>${label(360, 561, 'DE REIS VAN BAHÁ’U’LLÁH', 13, '#7a6a50')}`, `<clipPath id="${p}-clip"><rect x="80" y="70" width="560" height="510" rx="10"/></clipPath>`);
 }
 
 // ---- Chapter 4: one source ------------------------------------------------------------------------
@@ -266,10 +258,9 @@ function source() {
   const xs = [160, 260, 360, 460, 560];
   const streams = xs.map(x => { const d = `M${f1(360 + (x - 360) * .12)} 246C${f1(360 + (x - 360) * .4)} 300 ${x} 330 ${x} 404`; return `<path d="${d}" stroke="${WATER}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#eef7f5" stroke-width="2" stroke-dasharray="4 12" fill="none" stroke-linecap="round"/>`; }).join('');
   const holders = [C.rust, C.tunic, C.gold, C.sage, C.rose];
-  const flame = (x, y, d) => at(x, y, `<g class="m-flicker"${dl(d)}><path d="M0 0Q-6 -4 -4 -11Q-2 -16 0 -21Q2 -16 4 -11Q6 -4 0 0Z" fill="#eea24c"/><path d="M0 -1Q-3 -3 -2 -8Q0 -12 2 -8Q3 -3 0 -1Z" fill="#fbe3a4"/></g>`);
   const lamps = xs.map((x, i) => `<ellipse cx="${x}" cy="412" rx="28" ry="9" fill="${C.stoneLight}"/><ellipse cx="${x}" cy="411" rx="24" ry="7" fill="${WATER}"/>
     ${dim(.5, `<circle class="m-pulse"${dl(-i * .9)} cx="${x}" cy="436" r="22" fill="#fbe7a4"/>`)}
-    <path d="M${x - 12} 462H${x + 12}L${x + 8} 452H${x - 8}Z" fill="${holders[i]}"/><path d="M${x - 5} 452V438H${x + 5}V452Z" fill="${C.cream}"/>${flame(x, 437, -i * .3)}`).join('');
+    <path d="M${x - 12} 462H${x + 12}L${x + 8} 452H${x - 8}Z" fill="${holders[i]}"/><path d="M${x - 5} 452V438H${x + 5}V452Z" fill="${C.cream}"/>${flame(x, 437, .66, -i * .3)}`).join('');
   const tops = [C.tunic, C.rose, C.sage, C.rust, C.gold, C.purple, C.moss];
   const hairs = ['#3b2a20', C.hair, '#2f2622', C.blond, '#3b2a20', '#5a3a28', '#2f2622'];
   const skins = [1, 0, 5, 2, 3, 4, 1].map(i => SKINS[i]);
@@ -281,7 +272,7 @@ function source() {
     arms += k > 0 ? `<path d="M${f1(x - 9 * k1)} ${f1(sh)}Q${x - 20} ${f1(hand + 2)} ${x - 28} ${f1(hand)}" stroke="${tops[k]}" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="${x - 30}" cy="${f1(hand)}" r="4" fill="${skins[k]}"/>` : `<path d="M${f1(x - 9 * k1)} ${f1(sh)}Q${x - 18} ${f1(hand)} ${x - 16} ${Y - 8}" stroke="${tops[k]}" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="${x - 16}" cy="${Y - 7}" r="3.5" fill="${skins[k]}"/>`;
   }
   const people = Array.from({ length: 7 }, (_, k) => at(X(k), Y, person({ skin: skins[k], top: tops[k], dress: k % 2 === 1, long: k % 2 === 1, hair: hairs[k] }), k1)).join('');
-  return `<svg viewBox="0 0 720 650" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bovenaan straalt een gouden negenpuntige ster. Daaronder ontspringt een bron tussen de stenen. Uit de bron stromen vijf beekjes naar vijf vijvertjes, en bij elk vijvertje brandt een kaarsje in een andere kleur. Onderaan staan zeven mensen met verschillende huidskleuren hand in hand">
+  return frame('Bovenaan straalt een gouden negenpuntige ster. Daaronder ontspringt een bron tussen de stenen. Uit de bron stromen vijf beekjes naar vijf vijvertjes, en bij elk vijvertje brandt een kaarsje in een andere kleur. Onderaan staan zeven mensen met verschillende huidskleuren hand in hand', `
   ${backdrop('#e6dcc6', '#f3ead6')}
   ${dim(.5, `<circle class="m-pulse" cx="360" cy="128" r="54" fill="#fbe7a4"/>`)}
   ${at(360, 128, `<g class="m-spin">${rays(18, 34, 58, '#f3dc9a', 3)}</g><path d="${starPath(28, .62, 9)}" fill="${C.yellow}"/><path d="${starPath(14, .62, 9)}" fill="#f6e3a6"/>`)}
@@ -290,8 +281,7 @@ function source() {
   <ellipse cx="360" cy="246" rx="58" ry="12" fill="${C.stoneLight}"/><ellipse cx="360" cy="244" rx="50" ry="9" fill="${WATER}"/>
   <g class="m-float"><path d="M352 238Q356 226 360 222Q364 226 368 238" stroke="#eef7f5" stroke-width="3" fill="none" stroke-linecap="round"/></g>
   ${streams}${lamps}
-  <g class="m-bob">${arms}${people}</g>
-  </svg>`;
+  <g class="m-bob">${arms}${people}</g>`);
 }
 
 // ---- Chapter 5: where Bahá'ís live ----------------------------------------------------------------
@@ -326,8 +316,7 @@ function world() {
     ${[-70, -24, 24, 70].map(x => petal(x, 80, 30, x * .1, '#f1ebdd')).join('')}
     ${[-30, 0, 30].map(x => petal(x, 106, 24, -x * .25, '#fbf8f0')).join('')}
     ${[-110, -55, 55, 110].map(x => `<path d="M${x} -2Q${f1(x * 1.05)} -24 ${f1(x * 1.25)} -48" stroke="#d6ccb4" stroke-width="1.2" fill="none"/>`).join('')}`);
-  return `<svg viewBox="0 0 720 650" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Een wereldkaart met cirkels: hoe groter de cirkel, hoe meer bahá’ís er wonen. De grootste cirkels liggen over Afrika ten zuiden van de Sahara, met 30 procent, en over Zuid-Azië, met 27 procent. In India staat een lotusbloempje voor Delhi en bij Israël een sterretje voor Haifa. Onderaan staat de witte lotustempel tussen twee vijvers">
-  <defs><clipPath id="${p}-clip"><rect x="24" y="76" width="672" height="280" rx="14"/></clipPath></defs>
+  return frame('Een wereldkaart met cirkels: hoe groter de cirkel, hoe meer bahá’ís er wonen. De grootste cirkels liggen over Afrika ten zuiden van de Sahara, met 30 procent, en over Zuid-Azië, met 27 procent. In India staat een lotusbloempje voor Delhi en bij Israël een sterretje voor Haifa. Onderaan staat de witte lotustempel tussen twee vijvers', `
   <rect width="720" height="650" fill="#eadcc7"/>
   ${label(360, 56, 'WAAR WONEN DE BAHÁ’ÍS?', 15, '#7a6a50')}
   <rect x="24" y="76" width="672" height="280" rx="14" fill="#dbe4d8"/>
@@ -341,8 +330,7 @@ function world() {
   ${dim(.5, `<circle class="m-pulse" cx="360" cy="520" r="70" fill="#f7e6bc"/>`)}
   ${temple}
   ${label(360, 628, 'DE LOTUSTEMPEL IN DELHI', 13, '#7a6a50')}
-  ${sparkle(170, 480, .6, -1)}${sparkle(560, 470, .5, -3)}
-  </svg>`;
+  ${sparkle(170, 480, .6, -1)}${sparkle(560, 470, .5, -3)}`, `<clipPath id="${p}-clip"><rect x="24" y="76" width="672" height="280" rx="14"/></clipPath>`);
 }
 
 // ---- Chapter 6: the shrine and its gardens ---------------------------------------------------------
@@ -352,8 +340,7 @@ function shrineGarden() {
   const tag = (x, y, year, lx, ly) => `<path d="M${x} ${y}L${lx} ${ly}" stroke="${C.gold}" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="${lx}" cy="${ly}" r="3" fill="${C.gold}"/><rect x="${x - 30}" y="${y - 14}" width="60" height="26" rx="7" fill="${C.paper}" stroke="${C.gold}" stroke-width="1.5"/>${label(x, y + 5, year, 14, '#6d5a3a')}`;
   const beds = (y, half, n, r, d) => Array.from({ length: n }, (_, i) => { const x = 360 - half + (2 * half) * i / (n - 1); return Math.abs(x - 360) < 34 ? '' : `<circle class="m-twinkle"${dl(d - i * .4)} cx="${f1(x)}" cy="${y}" r="${r}" fill="${BLOOMS[i % 4]}"/>`; }).join('');
   const walkers = [[300, 522, 0, 1], [326, 528, 1, .72], [428, 510, 2, .9]].map(([x, y, k, s]) => at(x, y, `<g class="m-bob"${dl(-k * 2)}>${person([{ skin: SKINS[3], top: C.sage, hair: '#2f2622' }, { skin: SKINS[0], top: C.rust, dress: true, long: true, hair: C.blond }, { skin: SKINS[5], top: C.purple, dress: true, long: true, hair: '#2f2622' }][k])}</g>`, s)).join('');
-  return `<svg viewBox="0 0 720 650" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Het graf van de Báb van dichtbij: een wit stenen gebouw met bogen, een achthoekige toren en een gouden koepel, tussen cypressen en palmen. Labels wijzen naar het gebouw uit 1909, de koepel uit 1953 en de terrassen die in 2001 klaar waren. Op het pad door de bloemperken wandelen drie bezoekers">
-  <defs><clipPath id="${p}-disc"><circle cx="360" cy="315" r="223"/></clipPath><linearGradient id="${p}-sky" x2="0" y2="1"><stop stop-color="#cddbd3"/><stop offset=".7" stop-color="#f3e2bc"/><stop offset="1" stop-color="#f1d6a6"/></linearGradient></defs>
+  return frame('Het graf van de Báb van dichtbij: een wit stenen gebouw met bogen, een achthoekige toren en een gouden koepel, tussen cypressen en palmen. Labels wijzen naar het gebouw uit 1909, de koepel uit 1953 en de terrassen die in 2001 klaar waren. Op het pad door de bloemperken wandelen drie bezoekers', `
   ${backdrop('#e6dcc6', '#f3ead6')}
   <g clip-path="url(#${p}-disc)">
     <path d="M100 80H620V560H100Z" fill="url(#${p}-sky)"/>
@@ -372,8 +359,7 @@ function shrineGarden() {
     <path d="M332 420H388L424 560H296Z" fill="${PATH}"/><path d="M324 466H396M318 490H402M312 514H408" stroke="#dacdb0" stroke-width="1.5"/>
     ${walkers}
   </g>
-  ${tag(150, 360, '1909', 290, 385)}${tag(588, 168, '1953', 392, 228)}${tag(604, 470, '2001', 530, 452)}
-  </svg>`;
+  ${tag(150, 360, '1909', 290, 385)}${tag(588, 168, '1953', 392, 228)}${tag(604, 470, '2001', 530, 452)}`, `<clipPath id="${p}-disc"><circle cx="360" cy="315" r="223"/></clipPath><linearGradient id="${p}-sky" x2="0" y2="1"><stop stop-color="#cddbd3"/><stop offset=".7" stop-color="#f3e2bc"/><stop offset="1" stop-color="#f1d6a6"/></linearGradient>`);
 }
 
 // ---- Completion: the gardens at night ----------------------------------------------------------------
@@ -394,8 +380,7 @@ function night() {
     lights += `<circle class="m-twinkle"${dl(-j * .6)} cx="${360 - 30 - j * 7}" cy="${y + 6}" r="${f1(2 + j * .4)}" fill="#fde9a8"/><circle class="m-twinkle"${dl(-j * .6 - .3)} cx="${360 + 30 + j * 7}" cy="${y + 6}" r="${f1(2 + j * .4)}" fill="#fde9a8"/>`;
   }
   const dove = (x, y, d, flip = 1) => at(x, y, `<g class="m-float"${dl(d)}><g transform="scale(${flip} 1)"><path d="M-14 0Q-4 -4 6 -2Q12 -6 16 -4Q14 0 10 1Q2 8 -10 4Z" fill="#fbf8f0"/><path d="M-4 -2Q-10 -16 -2 -20Q2 -10 4 -2Z" fill="#efe9dc"/><circle cx="12" cy="-4" r=".9" fill="${C.ink}"/><path d="M16 -4L19 -3L16 -2Z" fill="${C.gold}"/></g></g>`);
-  return `<svg viewBox="0 0 720 650" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="De tuinen op de berg Karmel in de avond, gezien vanaf de voet van de berg. De terrassen en de trap zijn verlicht met lampjes, en het graf met de gouden koepel straalt in het midden. Aan de hemel staan sterren en een maansikkel, er vliegen twee witte duiven en er zweeft een hartje">
-  <defs><clipPath id="${p}-disc"><circle cx="360" cy="315" r="223"/></clipPath><linearGradient id="${p}-sky" x2="0" y2="1"><stop stop-color="#3f5264"/><stop offset=".7" stop-color="#6f8086"/><stop offset="1" stop-color="#9a9c8c"/></linearGradient></defs>
+  return frame('De tuinen op de berg Karmel in de avond, gezien vanaf de voet van de berg. De terrassen en de trap zijn verlicht met lampjes, en het graf met de gouden koepel straalt in het midden. Aan de hemel staan sterren en een maansikkel, er vliegen twee witte duiven en er zweeft een hartje', `
   ${backdrop('#e6dcc6', '#f3ead6')}
   <g clip-path="url(#${p}-disc)">
     <path d="M100 80H620V560H100Z" fill="url(#${p}-sky)"/>
@@ -413,8 +398,7 @@ function night() {
     ${dove(240, 190, 0)}${dove(274, 214, -3, -1)}
   </g>
   <g class="m-float"${dl(-2)}>${heart(470, 214, .55, '#e3b0b8')}</g>
-  ${sparkle(150, 560, .6, -1)}${sparkle(578, 540, .5, -2.5)}
-  </svg>`;
+  ${sparkle(150, 560, .6, -1)}${sparkle(578, 540, .5, -2.5)}`, `<clipPath id="${p}-disc"><circle cx="360" cy="315" r="223"/></clipPath><linearGradient id="${p}-sky" x2="0" y2="1"><stop stop-color="#3f5264"/><stop offset=".7" stop-color="#6f8086"/><stop offset="1" stop-color="#9a9c8c"/></linearGradient>`);
 }
 
 export const hero = id => haifa(id);
