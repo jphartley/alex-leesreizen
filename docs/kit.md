@@ -22,6 +22,8 @@ Once a review is due, every new journey ends with a reminder to run it, until a 
 
 At the end of each new journey, add one line: which kit pieces it used, what it had to draw itself that felt shareable, and any friction. Write "nothing to note" if so.
 
+- 37 `bahai`: used `C`, `SKINS`, `backdrop`, `label`, `sparkle`, `rays`, `heart`, `cloud` and `palm` (hero and shrine chapter; the gardens really have palms). Drew its own cypress, Shrine of the Báb (reused in the hero, chapter 6 and the completion), a plain standing person (holding hands in chapter 4, visitors in chapter 6), a lon/lat helper for two maps, a nine-pointed star and the Lotus Temple. Shareable: the cypress and the plain person, if another journey needs them. No friction.
+
 ## Past reviews
 
 - After 23: created `art-kit.js`, `game.js` and `npm run play` from the code journeys 20–23 had in common.
