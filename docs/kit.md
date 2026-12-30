@@ -26,6 +26,8 @@ At the end of each new journey, add one line: which kit pieces it used, what it 
 
 - 38 `maanlanding`: used `C`, `frame`, `label`, `setupGame` and `hintBar`. Drew a lunar module, a suited astronaut, craters, a period television, a vacuum chamber and a radio telescope. The astronaut and lander recur across the illustrations. No kit changes needed.
 
+- 39 `hunebedden`: used `C`, `SKINS`, `frame`, `backdrop`, `label`, `sparkle`, `rays`, `heart`, `cloud`, `treeline`, `tuft` and `flower`. Drew its own sculpted glacial erratic boulders and hunebed clusters, silver birch trees, Drenthe heather cushions, Funnel Beakers, Neolithic timber-and-daub longhouses, sarsen trilithons and speckled bluestones, and a simple Neolithic villager with standing, pulling, pushing and basket poses. Shareable: the silver birch and the plain/working person (already noted in 37 `bahai`), if another Dutch or historical journey needs them. No friction.
+
 ## Past reviews
 
 - After 23: created `art-kit.js`, `game.js` and `npm run play` from the code journeys 20–23 had in common.
