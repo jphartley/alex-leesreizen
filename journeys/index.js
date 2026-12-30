@@ -41,7 +41,8 @@ import kerstlicht from './kerstlicht/journey.js';
 import bahai from './bahai/journey.js';
 import maanlanding from './maanlanding/journey.js';
 import hunebedden from './hunebedden/journey.js';
+import kalender from './kalender/journey.js';
 
-export const journeys = [taiwan, smakenVerleden, hongkong, tempels, pizza, a350, website, kowloon, kowloonOpus, shooters, manga, ketiKoti, mangawereld, halloween, godenwereld, pokemonKnuffels, pokemonMythes, ocarina, antonDeKom, alettaJacobs, zelda3d, nozems, zeldaMythen, zeldaTijdlijn, sanskriet, grondwet, magicBus, rishikesh, apenkoning, taklamakan, uitAfrika, koffie, ruiters, pasta, miklagard, sinterklaas, kerstlicht, bahai, maanlanding, hunebedden];
+export const journeys = [taiwan, smakenVerleden, hongkong, tempels, pizza, a350, website, kowloon, kowloonOpus, shooters, manga, ketiKoti, mangawereld, halloween, godenwereld, pokemonKnuffels, pokemonMythes, ocarina, antonDeKom, alettaJacobs, zelda3d, nozems, zeldaMythen, zeldaTijdlijn, sanskriet, grondwet, magicBus, rishikesh, apenkoning, taklamakan, uitAfrika, koffie, ruiters, pasta, miklagard, sinterklaas, kerstlicht, bahai, maanlanding, hunebedden, kalender];
 // Only active journeys appear on the landing page and in the header switcher.
 export const visibleJourneys = journeys.filter(j => !j.archived);

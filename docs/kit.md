@@ -22,6 +22,8 @@ Once a review is due, every new journey ends with a reminder to run it, until a 
 
 At the end of each new journey, add one line: which kit pieces it used, what it had to draw itself that felt shareable, and any friction. Write "nothing to note" if so.
 
+- `40 kalender`: used `C`, `SKINS`, `frame`, `at`, `dim`, `dl`, `backdrop`, `label`, `sparkle`, `rays`, `heart`, `cloud`, `palm` and `burst` from `art-kit.js`, plus `setupGame`, `hintBar` (at `y: 590` to clear the hero caption) and `burstAt` from `game.js`. Story-specific drawings (Janus arch and medallion, tear-off calendar pad, Roman scroll, Babylonian ziggurat, Dutch windmill and border post); no friction.
+
 ## Past reviews
 
 - After 23: created `art-kit.js`, `game.js` and `npm run play` from the code journeys 20–23 had in common.
